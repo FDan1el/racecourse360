@@ -430,8 +430,10 @@ a[href^="mailto:"]:hover { color: var(--accent-strong); text-decoration: underli
 /* ============ EGYEDI LEAFLET MARKER ============ */
 .track-marker {
   width: 16px; height: 16px; border-radius: 50%;
+  /* Ez a keret a kiemelt pályáknál aranyra vált – lásd lent a
+     .track-marker.nagyverseny szabályt. Nem jön hozzá új alakzat,
+     csak ennek a színe változik. */
   border: 2px solid #0f172a;
-  position: relative;            /* az arany perem ehhez igazodik */
 
   /* GÖMBHATÁS — 16 pixelen ez a legnagyobb minőségi ugrás.
      ------------------------------------------------------------
@@ -452,44 +454,31 @@ a[href^="mailto:"]:hover { color: var(--accent-strong); text-decoration: underli
   background-repeat: no-repeat;
 }
 
-/* NAGYVERSENY HELYSZÍNE — ARANY PEREM A KÖR KÖRÜL.
+/* NAGYVERSENY HELYSZÍNE — A MEGLÉVŐ PEREM ARANYRA FESTVE.
    ------------------------------------------------------------
-   Korábban egy ★ karakter (U+2605) ült a pötty fölött. A perem
-   három okból jobb:
+   A jelölőnek amúgy is van egy 2 px-es sötét kerete. A kiemelés
+   ennyi: ANNAK A KERETNEK a színe lesz arany. Nem jön hozzá új
+   alakzat, nem nő a jelölő, a geometria pontosan ugyanaz marad,
+   mint a többi pöttyé.
 
-   1. A PÖTTY SZÍNE SZABADON LÁTSZIK. A csillag eltakarta a kör
-      közepét, vagyis épp a státuszt – azt az információt, amiért
-      a pötty színes. A perem kívül fut, nem fed le semmit. A két
-      dimenzió (státusz és rang) így tényleg külön marad.
-   2. NEM BETŰTÍPUS-FÜGGŐ. A ★ glifát minden platform máshogy
-      rajzolja, és egyes rendszereken emodzsiként, színesen jelent
-      meg – ugyanaz a jelölő máshogy nézett ki gépenként. A CSS-kör
-      felbontásfüggetlen és mindenhol azonos.
-   3. ÉLES MARAD. A glifa 17 pixelen elmosódott; a perem egész
-      pixeles méretekkel dolgozik, ezért 1x és 2x kijelzőn is
-      pontos.
+   ELŐZMÉNY, HOGY NE PRÓBÁLJUK ÚJRA: előbb egy ::after
+   pszeudoelem rajzolt egy KÜLÖN, 20 px-es arany gyűrűt a 16 px-es
+   pötty köré. Mivel a pöttynek megmaradt a saját sötét kerete is,
+   két koncentrikus kör futott egymás mellett — sárga karika egy
+   sötét korong körül, egy világos maggal. Tükörtojás. A hiba nem
+   a méretezésben volt, hanem abban, hogy EGY perem helyett KETTŐ
+   lett belőle.
 
-   A perem KÉT SÖTÉT HAJSZÁLVONAL között fut (kívül és belül is),
-   mert világos térképen a puszta arany elveszne a háttérben. */
-.track-marker.nagyverseny::after {
-  content: "";
-  position: absolute;
-  left: 50%; top: 50%;
-  /* 20 px = a 16 px-es pötty + 2-2 px arany: a perem KÖZVETLENÜL a
-     körre ül, nem lebeg körülötte. Rés nélkül egyetlen tárgynak
-     látszik, nem céltáblának. */
-  width: 20px; height: 20px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 2px solid #f2cb62;
-  /* Belül nem kell sötét hajszálvonal: azt a pötty saját 2 px-es
-     sötét kerete adja. Kívül viszont kell, különben világos
-     térképen az arany elveszne a háttérben. */
-  box-shadow:
-    0 0 0 1px rgba(10, 14, 25, .7),           /* hajszálvonal kívül */
-    0 0 6px 1px rgba(242, 203, 98, .4);       /* lágy arany fény */
-  pointer-events: none;
-}
+   Előtte egy ★ karakter (U+2605) ült a pötty fölött. Az azért
+   rossz, mert eltakarta a státuszszínt — épp azt, amiért a pötty
+   színes —, platformonként máshogy rajzolódott (néhol színes
+   emodzsiként), és 17 pixelen elmosódott. A peremszínezés
+   mindhármat megoldja: nem fed le semmit, felbontásfüggetlen,
+   és egész pixeles.
+
+   A sötét vetett árnyék marad (lásd a státuszszabályokat), az
+   tartja meg a kontúrt világos térképen is. */
+.track-marker.nagyverseny { border-color: #f2cb62; }
 
 /* STÁTUSZSZÍNEK.
    A fény korábban egyetlen nagy, 8–10 pixeles halo volt. Sűrű
@@ -509,19 +498,6 @@ a[href^="mailto:"]:hover { color: var(--accent-strong); text-decoration: underli
 .popup-verseny { display: block; padding-left: 2px; }
 
 .track-marker.historical { background-color: #9ca3af; box-shadow: 0 1px 2px rgba(0,0,0,.45), 0 0 6px rgba(156,163,175,.5); }
-
-/* A PEREMES JELÖLŐNÉL ELHAGYJUK A SZÍNES FÉNYT.
-   ------------------------------------------------------------
-   Ez a szabály SZÁNDÉKOSAN a státuszszínek UTÁN áll, mert
-   felülírja a box-shadow-jukat – azonos specificitásnál a
-   sorrend dönt.
-
-   Miért: a státuszfény kiült a pötty és az arany perem közötti
-   résbe, és világos térképen piszkos szürke glóriának látszott
-   ott, ahol tiszta résnek kellene lennie. A kiemelést úgyis a
-   perem adja, nála erősebb jelzés a fény nem kell. Marad az
-   1 pixeles vetett árnyék, ami elemeli a jelölőt a térképről. */
-.track-marker.nagyverseny { box-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
 
 /* ============ EGYEDI LEAFLET POPUP STÍLUS ============ */
 .leaflet-popup-content-wrapper {
