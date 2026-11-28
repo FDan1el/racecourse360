@@ -229,6 +229,18 @@ const TILTOTT_MAPPAK = [
     '/eredmeny/',            // a verify.mjs kimenete, ha valaha commitolnánk
     '/eredmeny-jeloltek/',
     '/eredmeny-felfedezes/',
+    /* A dist/ egy RÉGI build-kimenet volt, abból az időből, amikor a
+       generátor még almappába dolgozott. A generátor ma a gyökérbe ír
+       (lásd generator.yml), így a dist/ tartalma elavult MÁSOLAT volt
+       - és ami rosszabb: a 2026-11-ben kivett japán, kínai és arab
+       oldalakat is tartalmazta. Mivel a Worker a repó gyökerét
+       szolgálja ki, a /dist/ja/... címek 200-zal válaszoltak, vagyis
+       kikerülték a 2/b pontban beállított 301-es átirányítást, és a
+       keresőmotorok duplikált tartalomként indexelhették.
+       A mappát 2026-11-28-án töröltük a repóból; ez a sor arra
+       biztosíték, hogy ha valaha visszakerülne, akkor se legyen
+       nyilvános. */
+    '/dist/',
     /* A szöveges források: a generátor ezekből készíti a cikkeket,
        de maguk a .md fájlok nem publikusak. A .md kiterjesztés
        amúgy is tiltott, ez csak kettős biztosítás. */

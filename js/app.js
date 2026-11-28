@@ -1590,8 +1590,21 @@ function resolveIso(properties) {
 // ==========================================================
 // FÖLDGÖMB TEXTÚRÁK
 // ==========================================================
-// Mind NASA-eredetű KÖZKINCS (public domain) kép, a three-globe
-// CDN-jéről – ingyenes, kereskedelmi célra is használható.
+// Mind NASA-eredetű KÖZKINCS (public domain) kép, SAJÁT KISZOLGÁLÁSBAN
+// (assets/globe/) – ingyenes, kereskedelmi célra is használható.
+//
+// MIÉRT NEM A CDN-RŐL (2026-11-28):
+// Korábban a "https://unpkg.com/three-globe/example/img/" címről
+// jöttek. Két baj volt ezzel:
+//   1. az /example/ mappa a three-globe DEMÓ-könyvtára, nem publikus
+//      felület – a szerző bármikor átnevezheti vagy törölheti, és
+//      akkor a földgömb egyik percről a másikra textúra nélkül marad;
+//   2. verzió nélküli hivatkozás volt, tehát mindig a LEGÚJABB
+//      kiadásból szolgálta ki – ugyanaz a kockázat, csak folyamatos.
+// A képek NASA-felvételek, közkincs, tartalmilag nem változnak,
+// ezért bemásoltuk a repóba. Így a Cloudflare él-hálózata szolgálja
+// ki őket (ugyanonnan, mint az oldalt – egy DNS-feloldással és egy
+// TLS-kézfogással kevesebb), és nincs harmadik féltől való függés.
 //
 // IGAZOLT fájlnevek (a globe.gl SAJÁT hivatalos példájában
 // szerepelnek, ezért biztosan léteznek):
@@ -1609,7 +1622,10 @@ function resolveIso(properties) {
 // betölthetőt használja. Ha egyik sem megy, az earth-dark.jpg marad,
 // tehát a földgömb sosem tud tőle elromlani.
 // ==========================================================
-const TEX_BASE  = 'https://unpkg.com/three-globe/example/img/';
+/* Gyökértől abszolút út (nem "assets/..."), hogy akkor is helyes
+   maradjon, ha az app.js-t később egy alsóbb szintű oldal is
+   betölti – a relatív út ott az adott mappához képest keresné. */
+const TEX_BASE  = '/assets/globe/';
 const TEX_DAY   = TEX_BASE + 'earth-blue-marble.jpg';
 const TEX_BUMP  = TEX_BASE + 'earth-topology.png';
 
@@ -2062,11 +2078,23 @@ function polygonStroke(feat) {
 //   - a fetch hibája  -> következő forrás
 //   - a rajzolás hibája -> külön jelzés, NEM vált forrást
 // ==========================================================
+/* A SORREND MEGFORDÍTVA (2026-11-28). Korábban a saját fájl volt az
+   UTOLSÓ a sorban – ráadásul NEM IS LÉTEZETT: a data/ mappa hiányzott
+   a repóból. Vagyis az országhatárok teljes egészében három idegen
+   másolaton múltak, mindhárom a vasturiano/globe.gl repó "master"
+   ágának /example/datasets/ mappájából. Egy átnevezés, egy
+   force-push vagy a GitHub nyers-fájl forgalomkorlátja elég lett
+   volna ahhoz, hogy a gömbről eltűnjenek a határok.
+   A fájl (Natural Earth 1:110m, közkincs, 177 poligon) most be van
+   másolva a repóba, és ELSŐ a sorban: nincs külső kérés, nincs
+   cross-origin kézfogás, és az él-hálózatról gyorsabb is.
+   A CDN-ek tartaléknak maradnak arra az esetre, ha a saját fájl
+   valamiért nem töltődne be. */
 const GEOJSON_SOURCES = [
+    '/data/countries.geojson',
     'https://raw.githubusercontent.com/vasturiano/globe.gl/master/example/datasets/ne_110m_admin_0_countries.geojson',
     'https://cdn.jsdelivr.net/gh/vasturiano/globe.gl@master/example/datasets/ne_110m_admin_0_countries.geojson',
-    'https://cdn.statically.io/gh/vasturiano/globe.gl/master/example/datasets/ne_110m_admin_0_countries.geojson',
-    'data/countries.geojson'
+    'https://cdn.statically.io/gh/vasturiano/globe.gl/master/example/datasets/ne_110m_admin_0_countries.geojson'
 ];
 
 function setGeoStatus(text, cls) {
@@ -2311,7 +2339,17 @@ function goToCountry(iso) {
 let leafletMap = null;
 let currentTileLayer = null;
 let labelsLayer = null;
-const markerLayerGroup = L.layerGroup();
+/* FIGYELEM – ez MODULSZINTEN fut le, rögtön a szkript betöltésekor.
+   Korábban feltétel nélkül "L.layerGroup()" állt itt, és ha a Leaflet
+   CDN nem válaszolt, ez a sor dobott "L is not defined" kivételt. Egy
+   modulszintű kivétel MEGÁLLÍTJA a szkript futását, tehát nem csak a
+   térkép veszett el, hanem minden, ami ez alatt következik: a keresés,
+   az adatlapok, a nyelvváltó, a földgömb beállításai. Egyetlen nem
+   válaszoló CDN vitte az egész oldalt.
+   Ezért most feltételes: Leaflet nélkül null marad, és a térképes
+   függvények (initLeafletIfNeeded, renderMarkers) erre fel vannak
+   készítve. A szkript végigfut. */
+const markerLayerGroup = (typeof L !== 'undefined') ? L.layerGroup() : null;
 
 // TÉRKÉP-CSEMPÉK - kizárólag szabadon, kereskedelmi célra is használható
 // források, megfelelő attribúcióval:
@@ -2338,18 +2376,48 @@ const TILE_STREET = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const TILE_STREET_FALLBACK = 'https://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png';
 const ATTR_STREET = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
+/* Igaz = a térkép használható. Hamis = a Leaflet nincs meg, a hívó
+   lépjen ki csendben (a hibaüzenet már a helyén van). */
 function initLeafletIfNeeded() {
-    if (leafletMap) return;
+    if (leafletMap) return true;
+
+    /* VÉDELEM A HIÁNYZÓ KÖNYVTÁR ELLEN (2026-11-28).
+       A globe.gl-nek volt ilyen őre, a Leafletnek nem. Ha a CDN nem
+       válaszolt (hálózati tiltás, céges tűzfal, reklámblokkoló,
+       CDN-üzemzavar), itt "L is not defined" kezeletlen kivétel
+       keletkezett – és mivel ez a szkript futását megszakítja, nem
+       csak a 2D térkép halt meg, hanem minden, ami utána következett
+       volna. Mérésnél pontosan ez történt.
+       Most a hiba KEZELT: a többi funkció (Pályák menü, keresés,
+       adatlapok, 3D földgömb) változatlanul működik, a látogató
+       pedig érthető üzenetet kap a térkép helyén. */
+    if (typeof L === 'undefined') {
+        console.error('[RC360] A Leaflet könyvtár nem töltődött be (CDN-hiba?) – a 2D térkép kimarad.');
+        const doboz = document.getElementById('mapViz');
+        if (doboz && !doboz.dataset.hibaUzenet) {
+            doboz.dataset.hibaUzenet = '1';
+            doboz.innerHTML =
+                '<div style="display:flex;align-items:center;justify-content:center;'
+                + 'height:100%;padding:24px;text-align:center;color:#e5e7eb;'
+                + 'font-size:15px;line-height:1.6">'
+                + 'A térképkönyvtár most nem érhető el.<br>'
+                + 'A 3D földgömb és a pályaadatlapok ettől függetlenül működnek.'
+                + '</div>';
+        }
+        return false;
+    }
+
     leafletMap = L.map('mapViz', { zoomControl: false, attributionControl: true }).setView([50, 10], 5);
     L.control.zoom({ position: 'bottomleft' }).addTo(leafletMap);
     markerLayerGroup.addTo(leafletMap);
     setBaseLayer('street');
+    return true;
 }
 
 // Egyetlen alapréteg: OpenStreetMap (ODbL, kereskedelmi célra is szabad).
 // A domborzati váltó eltávolítva - nem adott érdemi információt.
 function setBaseLayer() {
-    initLeafletIfNeeded();
+    if (!initLeafletIfNeeded()) return;
     if (currentTileLayer) leafletMap.removeLayer(currentTileLayer);
 
     let tileErrors = 0;
@@ -2381,6 +2449,10 @@ function setBaseLayer() {
 function renderMarkers(iso) {
     const meta = countryMeta[iso] || { name: iso };
     const tracks = trackDatabase[iso] || [];
+
+    // Leaflet nélkül nincs mire rajzolni; a lista és az adatlapok
+    // viszont a visszaadott tömbből továbbra is működnek.
+    if (!markerLayerGroup) return tracks;
 
     markerLayerGroup.clearLayers();
     tracks.forEach(t => {
@@ -2517,7 +2589,7 @@ function utasitasSavElrejt() {
 }
 
 function prepareMap(iso) {
-    initLeafletIfNeeded();
+    if (!initLeafletIfNeeded()) return;
 
     const tracks = renderMarkers(iso);
     const bounds = tracks
@@ -4104,6 +4176,7 @@ function jumpToTrack(iso, idx, esemeny) {
 
     const openIt = () => {
         if (!Number.isFinite(t.lat) || !Number.isFinite(t.lng)) return;
+        if (!leafletMap || !markerLayerGroup) return;   // Leaflet nélkül nincs térkép
         leafletMap.setView([t.lat, t.lng], 12, { animate: true });
         markerLayerGroup.eachLayer(m => {
             const ll = m.getLatLng();

@@ -34,19 +34,25 @@
 <!-- End cookieyes banner -->
 
 <!-- Globe.gl 3D könyvtár -->
-<!-- A globe.gl VERZIÓ NÉLKÜL hivatkozva.
-     Miért nem pineltük verzióra: egy korábbi kísérletben a
-     "globe.gl@2.18.2/dist/globe.gl.min.js" utat használtuk, ami NEM
-     létezik - emiatt a könyvtár nem töltődött be, és a 3D földgömb
-     egyáltalán nem jött létre. A verzió nélküli hivatkozás az npm
-     csomag hivatalos belépési pontját tölti be, és bizonyítottan
-     működik. Ha később mégis verziót rögzítenénk, előbb ELLENŐRIZNI
-     kell, hogy a konkrét fájl elérhető-e. -->
-<script src="https://unpkg.com/globe.gl"></script>
+<!-- A globe.gl VERZIÓRA RÖGZÍTVE: 2.46.2 (2026-11-28).
+     Korábban verzió nélkül hivatkoztuk, mert egy még korábbi
+     kísérlet a "globe.gl@2.18.2/dist/globe.gl.min.js" utat
+     használta, ami NEM létezik - a könyvtár nem töltődött be, és a
+     3D földgömb egyáltalán nem jött létre. A tanulság abból az volt,
+     hogy a KONKRÉT FÁJLUTAT kell ellenőrizni, nem az, hogy a
+     verziózás rossz.
+     Most ellenőriztük: a csomag package.json-jában az "unpkg" mező
+     a dist/globe.gl.min.js-re mutat, ezért a path nélküli
+     "globe.gl@2.46.2" cím pontosan ugyanazt a fájlt adja, mint
+     eddig a verzió nélküli - csak befagyasztva.
+     Miért fontos: verzió nélkül minden látogató a LEGÚJABB kiadást
+     kapja. Egy törő változás a könyvtárban egyik napról a másikra
+     megállíthatja a földgömböt, a mi közreműködésünk nélkül. -->
+<script src="https://unpkg.com/globe.gl@2.46.2"></script>
 <script>
   // Tartalék CDN, ha az unpkg nem elérhető
   if (typeof Globe === 'undefined') {
-    document.write('<script src="https://cdn.jsdelivr.net/npm/globe.gl"><\/script>');
+    document.write('<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2"><\/script>');
   }
 </script>
 

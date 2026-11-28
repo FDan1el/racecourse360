@@ -34,6 +34,7 @@ User-agent: Googlebot
 Disallow: /uj_palyak.json
 Disallow: /javaslatok.json
 Disallow: /tools/
+Disallow: /dist/
 Disallow: /.github/
 Allow: /
 
@@ -41,6 +42,7 @@ User-agent: Bingbot
 Disallow: /uj_palyak.json
 Disallow: /javaslatok.json
 Disallow: /tools/
+Disallow: /dist/
 Disallow: /.github/
 Allow: /
 
@@ -48,6 +50,7 @@ User-agent: DuckDuckBot
 Disallow: /uj_palyak.json
 Disallow: /javaslatok.json
 Disallow: /tools/
+Disallow: /dist/
 Disallow: /.github/
 Allow: /
 
@@ -55,6 +58,7 @@ User-agent: Applebot
 Disallow: /uj_palyak.json
 Disallow: /javaslatok.json
 Disallow: /tools/
+Disallow: /dist/
 Disallow: /.github/
 Allow: /
 
@@ -62,6 +66,7 @@ User-agent: YandexBot
 Disallow: /uj_palyak.json
 Disallow: /javaslatok.json
 Disallow: /tools/
+Disallow: /dist/
 Disallow: /.github/
 Allow: /
 
@@ -162,6 +167,7 @@ User-agent: *
 Disallow: /uj_palyak.json
 Disallow: /javaslatok.json
 Disallow: /tools/
+Disallow: /dist/
 Disallow: /.github/
 Allow: /
 Crawl-delay: 10
