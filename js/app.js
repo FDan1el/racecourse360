@@ -1408,15 +1408,6 @@ function infoModalFrissit() {
     if (fulAbout) fulAbout.textContent = info('about');
     if (fulContact) fulContact.textContent = info('contact');
 
-    const a = document.querySelector('[data-info="about"]');
-    if (a) a.innerHTML =
-        `<h2>${info('about')}</h2>` +
-        `<p>${info('p1')}</p><p>${info('p2')}</p>` +
-        `<p>${info('p3')}</p><p>${info('p4')}</p>` +
-        `<p><b>${info('cOp')}:</b> Candidus Solution Kft. (2040 Budaörs, Domb utca 14.)</p>` +
-        `<p style="margin-top:14px;font-size:0.8rem;color:#94a3b8;">${info('cNote')} ` +
-        `<a href="mailto:${EMAIL_INFO}">${EMAIL_INFO}</a></p>` + forrasSor;
-
     /* FORRÁSMEGJELÖLÉS
        A MET Norway feltüntetése a CC BY 4.0 licenc FELTÉTELE,
        nem udvariassági kérdés.
@@ -1432,6 +1423,24 @@ function infoModalFrissit() {
         `<p style="margin-top:16px;font-size:0.75rem;color:#a89383;">` +
         `<a href="https://www.met.no/" rel="noopener" target="_blank">${info('metForras')}</a>` +
         ` &middot; CC BY 4.0</p>`;
+
+    /* A DEKLARÁCIÓ SORRENDJE ITT HIBA VOLT (javítva 2026-11-29).
+       Ez a const KORÁBBAN a felhasználása ALATT állt, 13 sorral
+       később. A const a temporal dead zone miatt nem olvasható a
+       deklarációja előtt, ezért az `+ forrasSor` kifejezés
+       "Cannot access 'forrasSor' before initialization" hibát dobott,
+       és az infoModalFrissit() MINDEN hívásnál elszállt: a Rólunk
+       ablak tartalma soha nem épült fel, és vele a fenti,
+       licencfeltételként kötelező MET Norway-feltüntetés sem. */
+
+    const a = document.querySelector('[data-info="about"]');
+    if (a) a.innerHTML =
+        `<h2>${info('about')}</h2>` +
+        `<p>${info('p1')}</p><p>${info('p2')}</p>` +
+        `<p>${info('p3')}</p><p>${info('p4')}</p>` +
+        `<p><b>${info('cOp')}:</b> Candidus Solution Kft. (2040 Budaörs, Domb utca 14.)</p>` +
+        `<p style="margin-top:14px;font-size:0.8rem;color:#94a3b8;">${info('cNote')} ` +
+        `<a href="mailto:${EMAIL_INFO}">${EMAIL_INFO}</a></p>` + forrasSor;
 
     const c = document.querySelector('[data-info="contact"]');
     if (c) c.innerHTML =
@@ -3399,9 +3408,55 @@ const USE_COOKIEYES = true;
 
 const COOKIE_CONSENT_KEY = 'rc360_cookie_consent'; // értéke: "accepted" | "rejected"
 
-function initCookieBanner() {
-    if (USE_COOKIEYES) return; // a CookieYes saját bannere kezeli ezt
+/* MEGÉRKEZETT-E TÉNYLEG A COOKIEYES?
+   ------------------------------------------------------------
+   Nem elég azt hinni, hogy igen. A CookieYes a CDN-jéről töltődik
+   (cdn-cookieyes.com), amit a reklámblokkolók rendszeresen tiltanak –
+   és ilyenkor NINCS hozzájárulási felület egyáltalán, mert a saját
+   bannerünket a USE_COOKIEYES kapcsoló kikapcsolta. Pontosan ez a
+   lyuk volt nyitva 2026-11-29-ig.
 
+   A CookieYes a betöltéskor egy GLOBÁLIS FÜGGVÉNYT tesz le,
+   `window.revisitCkyConsent`, és kilő egy `cookieyes_banner_load`
+   eseményt. A függvény léte a megbízható jel.
+
+   FIGYELEM, EZ A CSAPDA VITTE FÉLRE A KORÁBBI KÓDOT: a <head>-ben a
+   script taget `id="cookieyes"` azonosítja, és a böngésző minden
+   azonosítóval ellátott elemet kitesz a window-ra. Ezért a
+   `window.cookieyes` MINDIG létezik – de nem a CookieYes API, hanem
+   maga a <script> elem. Egy `if (window.cookieyes)` vizsgálat tehát
+   mindig igaz, és utána bármilyen metódushívás kivételt dob. */
+function cookieYesKesz() {
+    return typeof window.revisitCkyConsent === 'function';
+}
+
+function initCookieBanner() {
+    if (USE_COOKIEYES) {
+        /* A hirdetési scriptek a CookieYes döntéséhez kötve. A
+           dokumentált esemény a `cookieyes_consent_update`, a
+           detail.accepted tömbben a kategóriák alapnevei állnak
+           (necessary, functional, analytics, performance,
+           advertisement, other) – átnevezés nem változtatja meg őket. */
+        document.addEventListener('cookieyes_consent_update', (e) => {
+            const elfogadva = e.detail && Array.isArray(e.detail.accepted)
+                ? e.detail.accepted : [];
+            if (elfogadva.includes('advertisement')) loadAdsAndAffiliateScripts();
+        });
+
+        if (cookieYesKesz()) return;                  // már itt van, kész
+        document.addEventListener('cookieyes_banner_load', () => { /* megjött */ });
+
+        /* TARTALÉK: ha 3 másodperc alatt sem jön meg, a saját
+           bannerünkre esünk vissza. Így blokkolt CDN mellett sem marad
+           a látogató hozzájárulási felület nélkül. */
+        setTimeout(() => { if (!cookieYesKesz()) sajatBannerIndul(); }, 3000);
+        return;
+    }
+
+    sajatBannerIndul();
+}
+
+function sajatBannerIndul() {
     let stored = null;
     try { stored = localStorage.getItem(COOKIE_CONSENT_KEY); } catch (e) { /* localStorage nem elérhető */ }
 
@@ -3424,12 +3479,17 @@ function setCookieConsent(accepted) {
 // bárhonnan (lábléc, jogi modal) újra megnyitja a döntési sávot.
 function reopenCookieBanner() {
     closeLegal();
-    if (USE_COOKIEYES) {
-        // A CookieYes saját "Cookie Settings" felülete nyílik meg,
-        // ha a CookieYes widget be van állítva (window.cookieyes API)
-        if (window.cookieyes) { window.cookieyes.showSettings(); }
-        return;
-    }
+
+    /* A CookieYes DOKUMENTÁLT visszahívó függvénye. Korábban itt
+       `window.cookieyes.showSettings()` állt – az nem létezik, és mivel
+       a `window.cookieyes` a script elem miatt mindig igaznak látszott
+       (lásd cookieYesKesz()), ez a gomb MINDEN kattintásra
+       "showSettings is not a function" kivételt dobott, és soha nem
+       nyitott meg semmit. A hozzájárulás visszavonása pedig a GDPR
+       szerint ugyanolyan könnyű kell legyen, mint a megadása. */
+    if (cookieYesKesz()) { window.revisitCkyConsent(); return; }
+
+    // Nincs CookieYes (blokkolva vagy kikapcsolva) → a saját sáv nyílik.
     document.getElementById('cookieBanner').classList.add('visible');
 }
 
@@ -4028,6 +4088,30 @@ function openHistoryMenu() {
    (replaceState), hogy frissítéskor ne induljon újra az egész,
    és hogy a megosztott link tiszta maradjon.
    ============================================================ */
+/* ÉRKEZÉS A JOGI HIVATKOZÁSOKKAL  (/?legal=privacy|impresszum|terms)
+   ------------------------------------------------------------
+   A jogi szövegek és a cookie-beállító a kezdőlap modáljaiban élnek,
+   a 4949 generált statikus oldalon viszont nincs saját felületük.
+   Ezzel a paraméterrel a statikus lábléc is el tud oda vezetni.
+   A `cookies` érték közvetlenül a hozzájárulási sávot nyitja. */
+/* A PARAMÉTERT AZONNAL KIOLVASSUK, nem a DOM-ra várva.
+   Miért: a detectAndSetLanguage() a ?lang= ág elején kiadja a
+   window.history.replaceState(..., window.location.pathname) hívást,
+   ami a TELJES query stringet eldobja — a legal= paraméterrel együtt.
+   Ez a szkript utolsó sorában fut le, tehát még a DOMContentLoaded
+   ELŐTT. Az első változatom a DOM-ra várt, és addig a paraméter
+   nyomtalanul eltűnt: a /?lang=hu&legal=privacy cím nem nyitott
+   semmit. Itt, modulszinten még megvan. */
+const JOGI_PARAM = new URLSearchParams(window.location.search).get('legal');
+
+function erkezesJogiLinkrol() {
+    const mit = JOGI_PARAM;
+    if (!mit) return;
+    window.history.replaceState({}, '', window.location.pathname);
+    if (mit === 'cookies') { reopenCookieBanner(); return; }
+    if (['privacy', 'impresszum', 'terms'].includes(mit)) openLegal(mit);
+}
+
 function erkezesStatikusOldalrol() {
     const p = new URLSearchParams(window.location.search).get('track');
     if (!p) return;
@@ -4066,6 +4150,18 @@ function erkezesStatikusOldalrol() {
 }
 
 erkezesStatikusOldalrol();
+
+/* A DOM-ra VÁRNI KELL. A #legalModal és a #cookieBanner az
+   index.html-ben a <script src="js/app.js"> UTÁN áll, ezért a script
+   futásának pillanatában még nem létezik — lásd a „BIZTONSÁGOS
+   ESEMÉNYKÖTÉS” szakaszt fentebb. Az első változatom közvetlenül hívta
+   ezt a függvényt, és „Cannot read properties of null” hibát dobott,
+   vagyis a jogi linkek pont nem működtek. */
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', erkezesJogiLinkrol, { once: true });
+} else {
+    erkezesJogiLinkrol();
+}
 
 /* A nyelvválasztó zászlóinak feltöltése – a DOM-ra vár. */
 if (document.readyState === 'loading') {

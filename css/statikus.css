@@ -766,6 +766,23 @@ a:focus-visible {
 /* Forrásmegjelölés a láblécben — a MET Norway feltüntetése a
    CC BY 4.0 licenc feltétele, nem opcionális. Halvány és kicsi:
    jelen van, de nem vonja el a figyelmet a tartalomtól. */
+/* JOGI LÁBLÉC-SOR (adatvédelem · impresszum · cookie-beállítások).
+   A forrásjelzésnél hangsúlyosabb, mert jogi hivatkozás: olvashatónak
+   kell lennie, nem elrejtve. Ezért nem a halkabb, hanem a normál
+   szövegszín, és nagyobb kattintható terület. */
+.rc-jogi {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  line-height: 1.9;
+}
+.rc-jogi a {
+  color: var(--szoveg);
+  text-decoration: none;
+  padding: 2px 0;
+}
+.rc-jogi a:hover,
+.rc-jogi a:focus-visible { color: var(--accent); text-decoration: underline; }
+
 .rc-forrasjelzes {
   margin-top: 4px;
   font-size: 0.68rem;

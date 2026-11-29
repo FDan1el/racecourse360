@@ -312,6 +312,9 @@ const SZOTAR = {
         sfGravel: "zúzalék",
         sfPozzolana: "puccolán",
         idojarasForras: "Időjárás: MET Norway",
+        jogiAdatvedelem: "Adatvédelem",
+        jogiImpresszum: "Impresszum",
+        jogiCookie: "Cookie-beállítások",
         region: "Régió",
         founded: "Alapítás éve",
         length: "Pálya hossza",
@@ -358,6 +361,9 @@ const SZOTAR = {
         sfGravel: "crushed stone",
         sfPozzolana: "pozzolana",
         idojarasForras: "Weather: MET Norway",
+        jogiAdatvedelem: "Privacy",
+        jogiImpresszum: "Imprint",
+        jogiCookie: "Cookie settings",
         region: "Region",
         founded: "Founded",
         length: "Track length",
@@ -404,6 +410,9 @@ const SZOTAR = {
         sfGravel: "Schotter",
         sfPozzolana: "Puzzolanerde",
         idojarasForras: "Wetter: MET Norway",
+        jogiAdatvedelem: "Datenschutz",
+        jogiImpresszum: "Impressum",
+        jogiCookie: "Cookie-Einstellungen",
         region: "Region",
         founded: "Gegründet",
         length: "Bahnlänge",
@@ -450,6 +459,9 @@ const SZOTAR = {
         sfGravel: "gravillon",
         sfPozzolana: "pouzzolane",
         idojarasForras: "Météo : MET Norway",
+        jogiAdatvedelem: "Confidentialité",
+        jogiImpresszum: "Mentions légales",
+        jogiCookie: "Paramètres des cookies",
         region: "Région",
         founded: "Fondé en",
         length: "Longueur de la piste",
@@ -496,6 +508,9 @@ const SZOTAR = {
         sfGravel: "grus",
         sfPozzolana: "pozzolan",
         idojarasForras: "Väder: MET Norway",
+        jogiAdatvedelem: "Integritetspolicy",
+        jogiImpresszum: "Om webbplatsen",
+        jogiCookie: "Cookieinställningar",
         region: "Region",
         founded: "Grundad",
         length: "Banlängd",
@@ -542,6 +557,9 @@ const SZOTAR = {
         sfGravel: "grava",
         sfPozzolana: "puzolana",
         idojarasForras: "Meteorología: MET Norway",
+        jogiAdatvedelem: "Privacidad",
+        jogiImpresszum: "Aviso legal",
+        jogiCookie: "Configuración de cookies",
         region: "Región",
         founded: "Fundado en",
         length: "Longitud de la pista",
@@ -588,6 +606,9 @@ const SZOTAR = {
         sfGravel: "pietrisco",
         sfPozzolana: "pozzolana",
         idojarasForras: "Meteo: MET Norway",
+        jogiAdatvedelem: "Privacy",
+        jogiImpresszum: "Note legali",
+        jogiCookie: "Impostazioni cookie",
         region: "Regione",
         founded: "Fondato nel",
         length: "Lunghezza della pista",
@@ -634,6 +655,9 @@ const SZOTAR = {
         sfGravel: "砕石",
         sfPozzolana: "ポッツォラーナ",
         idojarasForras: "天気：MET Norway",
+        jogiAdatvedelem: "プライバシー",
+        jogiImpresszum: "運営者情報",
+        jogiCookie: "Cookie設定",
         region: "地域",
         founded: "開設年",
         length: "走路の長さ",
@@ -680,6 +704,9 @@ const SZOTAR = {
         sfGravel: "碎石",
         sfPozzolana: "火山灰",
         idojarasForras: "天气：MET Norway",
+        jogiAdatvedelem: "隐私政策",
+        jogiImpresszum: "网站信息",
+        jogiCookie: "Cookie 设置",
         region: "地区",
         founded: "建立年份",
         length: "赛道长度",
@@ -726,6 +753,9 @@ const SZOTAR = {
         sfGravel: "حصى",
         sfPozzolana: "البوزولانا",
         idojarasForras: "الطقس: MET Norway",
+        jogiAdatvedelem: "الخصوصية",
+        jogiImpresszum: "بيانات الناشر",
+        jogiCookie: "إعدادات الكوكيز",
         region: "المنطقة",
         founded: "سنة التأسيس",
         length: "طول المضمار",
@@ -1277,6 +1307,13 @@ ${hreflangSorok(utvonalFn, nyelvLista)}
   <meta name="msapplication-TileImage" content="/favicon/mstile-150x150.png">
   <meta name="msapplication-TileColor" content="#1E110B">
   <link rel="stylesheet" href="/css/statikus.css">
+  <!-- CookieYes CMP. Ugyanaz a kliensazonosító, mint a kezdőlapon.
+       A hozzájárulást ott kell beszerezni, ahol a hirdetés megjelenik:
+       a keresőforgalom ezekre az oldalakra érkezik, és a hirdetési
+       helyek is itt vannak. A defer attribútum azért van rajta, hogy a
+       renderelést ne blokkolja — ezek az oldalak 2 KB-osak, és ez a
+       sebesség az egyik erősségük. -->
+  <script id="cookieyes" type="text/javascript" defer src="https://cdn-cookieyes.com/client_data/3de8775ee16f2ba8c335048e4eb116f3/script.js"></script>
 ${extraFej}</head>
 <body>
 ${oldalFejlec(nyelv)}`;
@@ -1376,8 +1413,32 @@ const IDO_SZKRIPT = `<script>
    Halvány és kisbetűs: jelen van, de nem vonja el a figyelmet.
    A többi forrásmegjelölés (OpenStreetMap) a Felhasználási
    feltételekben szerepel, a térkép pedig saját attribúciót ad. */
+/* JOGI LÁBLÉC — 2026-11-29.
+   ------------------------------------------------------------
+   Eddig a generált oldalakon NEM volt sem adatvédelmi hivatkozás,
+   sem impresszum, sem cookie-beállító: 4949 oldal, nulla jogi link.
+   Épp ezekre az oldalakra érkezik a keresőforgalom, és épp ezeken
+   vannak a hirdetési helyek (.rc-reklam).
+
+   A jogi szövegek a kezdőlap modáljaiban élnek, ezért ide nem
+   másoljuk őket, hanem átvezetünk: a /?lang=xx&legal=... paramétert
+   az app.js `erkezesJogiLinkrol()` függvénye kapja el és nyitja a
+   megfelelő fülre. A `legal=cookies` közvetlenül a hozzájárulási
+   sávot nyitja.
+
+   A CookieYes scriptjét azért kapja meg minden oldal, mert a
+   hozzájárulást ott kell beszerezni, ahol a hirdetés megjelenik —
+   és az a statikus oldal, nem a kezdőlap. A CookieYes a saját,
+   lebegő "cookie" ikonjával itt is ad módot a döntés módosítására. */
+const JOGI_LABLEC = (nyelv) => `
+  <p class="rc-jogi">`
+    + `<a href="/?lang=${nyelv}&amp;legal=privacy">${esc(sz(nyelv, 'jogiAdatvedelem'))}</a> &middot; `
+    + `<a href="/?lang=${nyelv}&amp;legal=impresszum">${esc(sz(nyelv, 'jogiImpresszum'))}</a> &middot; `
+    + `<a href="/?lang=${nyelv}&amp;legal=cookies">${esc(sz(nyelv, 'jogiCookie'))}</a>`
+    + `</p>`;
+
 const lablec = (nyelv) => IDO_SZKRIPT + `<footer class="rc-lablec">
-  <p>&copy; 2026 Racecourse360 &mdash; Candidus Solution Kft.</p>
+  <p>&copy; 2026 Racecourse360 &mdash; Candidus Solution Kft.</p>${JOGI_LABLEC(nyelv)}
   <p class="rc-forrasjelzes"><a href="https://www.met.no/" rel="noopener" target="_blank">${esc(sz(nyelv, 'idojarasForras'))}</a> &middot; CC BY 4.0</p>
 </footer>
 </body>
@@ -1739,6 +1800,13 @@ function nyelviGyoker(nyelv) {
   <link rel="icon" href="/favicon/favicon.ico" sizes="any">
   <script>window.location.replace(${JSON.stringify(cel)});</script>
   <link rel="stylesheet" href="/css/statikus.css">
+  <!-- CookieYes CMP. Ugyanaz a kliensazonosító, mint a kezdőlapon.
+       A hozzájárulást ott kell beszerezni, ahol a hirdetés megjelenik:
+       a keresőforgalom ezekre az oldalakra érkezik, és a hirdetési
+       helyek is itt vannak. A defer attribútum azért van rajta, hogy a
+       renderelést ne blokkolja — ezek az oldalak 2 KB-osak, és ez a
+       sebesség az egyik erősségük. -->
+  <script id="cookieyes" type="text/javascript" defer src="https://cdn-cookieyes.com/client_data/3de8775ee16f2ba8c335048e4eb116f3/script.js"></script>
 </head>
 <body>
 <main class="rc-lista">

@@ -33,6 +33,13 @@
   <meta name="msapplication-TileImage" content="/favicon/mstile-150x150.png">
   <meta name="msapplication-TileColor" content="#1E110B">
   <link rel="stylesheet" href="/css/statikus.css">
+  <!-- CookieYes CMP. Ugyanaz a kliensazonosító, mint a kezdőlapon.
+       A hozzájárulást ott kell beszerezni, ahol a hirdetés megjelenik:
+       a keresőforgalom ezekre az oldalakra érkezik, és a hirdetési
+       helyek is itt vannak. A defer attribútum azért van rajta, hogy a
+       renderelést ne blokkolja — ezek az oldalak 2 KB-osak, és ez a
+       sebesség az egyik erősségük. -->
+  <script id="cookieyes" type="text/javascript" defer src="https://cdn-cookieyes.com/client_data/3de8775ee16f2ba8c335048e4eb116f3/script.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Hipódromo de Cintra","address":{"@type":"PostalAddress","addressLocality":"Cintra (Córdoba)","addressCountry":"ARG"},"geo":{"@type":"GeoCoordinates","latitude":-32.3003024,"longitude":-62.6423461},"url":"https://racecourse360.com/en/tracks/argentina/hipodromo-de-cintra/"}</script>
 </head>
 <body>
@@ -95,6 +102,7 @@
 </script>
 <footer class="rc-lablec">
   <p>&copy; 2026 Racecourse360 &mdash; Candidus Solution Kft.</p>
+  <p class="rc-jogi"><a href="/?lang=en&amp;legal=privacy">Privacy</a> &middot; <a href="/?lang=en&amp;legal=impresszum">Imprint</a> &middot; <a href="/?lang=en&amp;legal=cookies">Cookie settings</a></p>
   <p class="rc-forrasjelzes"><a href="https://www.met.no/" rel="noopener" target="_blank">Weather: MET Norway</a> &middot; CC BY 4.0</p>
 </footer>
 </body>
