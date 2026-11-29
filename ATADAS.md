@@ -1,11 +1,16 @@
-# Racecourse360 – projektállapot és átadás
+# Racecourse360 – projektállapot
 
-**Frissítve:** 2026-08-08 · **Adatbázis: 393 pálya / 29 ország**
-**`app.js` MD5:** `a811ab6fb12a8f4064af5a9a69312dc0` (ezzel ellenőrizhető, hogy a jó fájl van-e nálad — ez a mezőérték a 2026-08-04-es állapotra vonatkozik, a mai `POLY_ALT_CLICK`-módosítás után újraszámolandó)
+**Frissítve:** 2026-11-29 · **Adatbázis: 672 pálya / 33 ország**
 
-> **EZT A FÁJLT ÉS AZ `app.js`-T TEDD FEL A PROJEKT TUDÁSBÁZISÁBA**, ne csak
-> egy beszélgetésbe. A csevegés kontextusa nem öröklődik az új beszélgetésbe,
-> a projekt-fájlokat viszont minden beszélgetés látja.
+> **Mire való ez a fájl.** Ebből tudja meg egy új beszélgetés, hol tartunk — nincs
+> benne semmi, ami a korábbi csevegés kontextusa nélkül érthetetlen volna.
+>
+> **Ami kikerült belőle, és miért.** A korábbi változat azzal kezdődött, hogy „ezt a
+> fájlt és az `app.js`-t tedd fel a projekt tudásbázisába", és közölte az `app.js`
+> MD5-ét ellenőrzéshez. Mindkettő kárt okozott: a feltöltött `app.js`-másolat
+> befagyott az augusztusi állapotban, és hónapokig ellentmondott az élő fájlnak,
+> amíg 2026-11-29-én ki nem vettük. Az MD5 négy hónapja nem egyezett.
+> **A tudásbázis a GitHub-szinkronból él, külön másolatot nem teszünk bele.**
 
 ---
 
@@ -13,249 +18,204 @@
 
 | | |
 |---|---|
-| Pályák | **393** (377 aktív · 12 bezárt · 3 inaktív · 1 ellenőrzendő) |
-| Országok | 29 |
-| Jelöltlista (`uj_palyak.json`) | 406 tétel, ebből **355 még nincs fent** |
+| Pályák | **672** — 625 aktív · 20 bezárt · 16 időszakos/inaktív · 7 bizonytalan · 4 történelmi |
+| Országok | **33** |
+| Európa / Európán kívül | 473 / 199 |
+| Kiemelt (nagyversenyes) pálya | 56 — arany peremes jelölő |
+| Koordináta nélkül | 1 (Bečej, szándékosan — lásd 3.3) |
 
-**Legnagyobb országok:** FRA 95 · AUS 42 · FIN 37 · USA 37 · SWE 33 · CAN 29 · ITA 26
+**Legnagyobbak (aktív/összes):** FRA 219/223 · AUS 108/111 · FIN 44/44 · USA 35/37 ·
+SWE 33/33 · CAN 25/31 · ITA 21/27 · GBR 18/19 · DEU 13/15 · SRB 5/14
 
-**Legnagyobb hátralék a jelöltlistán:** FRA 167 · AUS 78 · RUS 26 · SRB 19 ·
-NZL 14 · GBR 13 · FIN 12 · AUT 11 · IRL 11 · PRT 10 · NLD 9 · DEU 9 · USA 5 ·
-CAN 4 · CHE 3 · ESP 3 · LVA 3 · BEL 2 · LTU 2 · SVN 1 · UKR 1 · ITA 1 · POL 1 · EST 1
+### Mezőnkénti kitöltöttség
 
-*(A pontos, teljes `uj_palyak.json`-ból számolt darabszámok 2026-08-08-án
-frissültek — korábban csak becsült/töredékes adatok voltak.)*
-
-**FONTOS FELFEDEZÉS (2026-08-08):** a jelöltlista FRA és AUS **kivételével**
-egyetlen tétele sem tartalmaz koordinátát (`lat`/`lng` mező sehol) — csak
-nevet, várost, néha címet vagy irányítószámot. Emiatt egyik sem illeszthető
-be közvetlenül, mindegyiknél előbb geokódolás kell (lásd 2. pont, új munkafolyamat).
-
-### Mezőnkénti kitöltöttség (393 pályából)
-
-| Mező | Kitöltve | Hiányzik |
-|---|---|---|
-| `org` | 75% | 100 |
-| `operatorSite` | 62% | 148 |
-| `length` | 41% | 230 |
-| `founded` | 31% | 271 |
-| `direction` | 16% | 332 |
-| `finalStraight` / `openStretch` | 7% | 365 |
-| `turnRadius` | 4% | 376 |
-| `surface`, `width`, `image` | 1% | ~390 |
-
----
-
-## 2. MUNKAFOLYAMAT-VÁLTÁS (2026-08-08) — EZ AZ AKTUÁLIS TERV
-
-Az adatgyűjtés és -ellenőrzés **három különálló eszközre** oszlik szét.
-A `verify.mjs` jelenlegi koordináta- és felfedező-logikáját ki kell vezetni
-két új szkriptbe. **Ez felülírja a korábbi, lentebb (2a. pontban) archivált tervet.**
-
-### 1) `verify.mjs` (havi, meglévő szkript — SZŰKÍTETT feladatkör)
-
-- MOSTANTÓL CSAK: meglévő pályák **bezárásának** ellenőrzése + **történeti
-  adatok** (alapítás éve, névváltozások, jogelődök) gyűjtése, minél több
-  forrásból.
-- NEM keres új pályát, NEM geokódol.
-- Kivezetendő belőle: `overpassFelfedezes()`, `koordCimAlapjan()`,
-  `koordOverpass()`, `koordOverpassTelepules()`, `koordGeoNames()` — ezek
-  a #2 és #3 szkriptbe költöznek.
-
-### 2) Koordináta-kereső szkript (eseti futás, pl. `tools/koordinata.mjs`)
-
-- **Bemenet:** Excel/JSON lista, amelyben a pálya neve + a Dániel által
-  **MÁR LEELLENŐRZÖTT, konkrét címe** szerepel.
-- **Feladat KIZÁRÓLAG:** cím → koordináta geokódolás, **2 független
-  forrással megerősítve** (1 km-es tűréssel), a meglévő „soha nem
-  tippelünk” szabály szerint.
-- NEM keresgél pályát, NEM dönt adatok helyességéről — tisztán geokódoló modul.
-- **Munkafolyamat:** Dániel feltölti az Excelt → szkript kiegészíti
-  koordinátával → utána kerül be az `app.js`-be / a honlapra.
-
-### 3) Felfedező szkript (időszakos, NEM havi, NEM kell gyorsnak lennie —
-   az alaposság fontosabb a sebességnél; pl. `tools/felfedezo.mjs`)
-
-Feladatköre a **meglévő** pályákhoz, minél több forrásból:
-
-- technikai adatok: hossz, célegyenes, kanyarsugár, irány, talaj
-- **futásnem**: tisztán ügető / tisztán galopp / **VEGYES HASZNÁLATÚ**
-  (hosszú távon fontos mező — pl. Cagnes-Sur-Mer, Musselburgh, Wellington
-  Oostende típusú pályák, ahol ügető ÉS galopp futamok is vannak)
-- **versenytípus**: **poroszka (pacer)** vs. **ügető (trotter)** — főleg
-  USA/Kanada/Ausztrália/Új-Zéland pályáknál releváns
-- **ügető lovaglás** (under-saddle / „monté” stílus, szulki nélkül) — főleg
-  skandináv/egyes európai hagyományú pályáknál különbözik a hagyományos
-  szulkis ügetéstől
-- ide tartozik a korábban tervezett **`--sanity` épelméjűség-ellenőrzés**
-  is (lásd 2a. pont), mivel ez is a meglévő pályák technikai mezőit
-  validálja, nem újakat keres
-
-### Adatszerkezet-bővítés (`app.js`, `trackDatabase`)
-
-Új mezők bevezetése szükséges:
-
-- `futasnem`: `"ügető"` | `"galopp"` | `"vegyes"`
-- `stilus`: `"trot"` | `"pace"` | `"monte"` | `"vegyes"`
-
-### Új pályák felkutatása (kandidátumok)
-
-Mostantól **MANUÁLISAN történik** (Dániel végzi) — a szkriptek nem
-keresnek önállóan új helyszínt saját kezdeményezésre.
-
-A `uj_palyak.json` listát **Franciaország (FRA) és Ausztrália (AUS)
-kivételével** dolgozzuk fel — ez a két ország külön, manuális munkával
-halad, mert:
-- a hazai jelöltek között nincs koordináta,
-- a kis, ismeretlen helyszínek (pl. brit BHRC-pályák) megbízhatóan nem
-  találhatók automatikus keresővel — teszt: 9 `places_search` lekérdezésből
-  csak **1 egyértelmű, megbízható találat** (Amman Valley Trotting Club),
-  a többi vagy nincs találat, vagy **rossz létesítményre** mutat (pl.
-  „York Harness Raceway” keresésre a hírneves York Racecourse galopppálya
-  jött vissza, más irányítószámmal).
-
----
-
-### 2a. ARCHÍVUM — a 2026-08-04-es terv (részben felülírva a fentivel)
-
-*Ezt a részt a fenti 2. pont váltja fel, de a `--sanity` logika tartalma
-(lásd lent) átkerül a 3-as felfedező szkriptbe, ezért itt hagyjuk
-referenciának.*
-
-**`--sanity` – épelméjűség-ellenőrzés, ellenőrzések:**
-
-- Ha két pályánál **azonos a `length` + `finalStraight` + `turnRadius`
-  hármas** → gyanús összepárosítás *(ez volt a Carrick ↔ Canberra eset)*
-- `turnRadius > length/4` → geometriailag lehetetlen
-- `finalStraight > length/2` → lehetetlen
-- `2 × finalStraight + 2 × π × turnRadius` ne térjen el 15%-nál jobban a
-  `length`-től → ovális pálya alapképlete, önmagában kiszűri a rossz
-  párosításokat
-
-**`--munkalista` – célzott kézi begyűjtés támogatása** (a manuális
-pályakeresésre való áttéréssel ez már kevésbé releváns, de a technikai
-mezők hiánylistájához a 3-as szkriptben még hasznos lehet):
-
-```
-Ország | Pálya | Hiányzó mezők | Közvetlen URL
-AUS | Busselton | length,finalStraight,coords | harness.org.au/tracks/busselton/
-```
-
-### AMIT NEM CSINÁLUNK
-
-A `direction` automatikus kitöltése (pl. „AUS/NZL szinte mind balkezes”).
-Pont ez a fajta magabiztos gépi kitöltés vezetett a Cal Expo-hibához.
-Maradjon `null`.
-
----
-
-## 3. ADATSZABÁLYOK
-
-1. **Koordinátát SOHA nem tippelünk.** 2 egyező forrás 1 km-en belül, vagy
-   marad a jelöltlistán.
-2. **Minimum 2 független forrás** adatpontonként – két Wikidata-alapú találat
-   nem megerősítés.
-3. **Kivétel:** hivatalos szövetségi adatlap technikai adatai (hossz,
-   célegyenes, kanyarsugár, előzősáv) **1 forrásból is elfogadhatók** –
-   HRA, USTA, Standardbred Canada, LeTrot. A `note`-ban mindig jelöljük
-   a forrást és a dátumot.
-4. **A `status` mezőt soha nem gépeljük automatikusan.** A Cal Expo tévesen
-   `active` volt egy elavult USTA-jegyzék miatt – valójában 2025.05.02. óta zárva.
-5. **Bezárt pályát nem törlünk** (`status: "closed"`), historikus értéke van.
-
----
-
-## 4. MI KÉSZÜLT EL (hogy ne csináljuk újra)
-
-### Ausztrália – 20 új pálya (2026-08-04)
-
-Bacchus Marsh · Bankstown Paceway · Benalla · Birchip · Blayney · Boort ·
-Bridgetown · Broken Hill · Bulli · Burnie · Byford · Canberra (EPIC) ·
-Carrick Park · Charlton · Cobram · Collie · Coolamon · Donald · Dubbo · Kellerberrin
-
-**Négy összepárosítási hibát javítottunk** beillesztés közben. A képernyőképek
-időbélyeg-sorszáma dönti el, melyik `TRACK DATA` melyik címhez tartozik
-(előbb a cím, aztán lefelé görgetve az adat):
-
-| Pálya | Hibás volt | Helyes |
-|---|---|---|
-| Bulli | 602/85/51 | **738/145/71** (IMG_6522 cím → IMG_6523 adat) |
-| Broken Hill | üres | **602/85/51** (IMG_6520 → IMG_6521, PIC NE050349) |
-| Carrick Park | 812/173 | **1000/180** (IMG_6536 → IMG_6537) |
-| Canberra (EPIC) | üres | **812/173/74** (IMG_6534 → IMG_6535, PIC NG750154) |
-
-Ez feloldotta a „Carrick ↔ Canberra ütközést”: nem sablonhiba volt a
-forrásoldalon, hanem a képsorrend csúszott el egy lépéssel.
-
-**Hiányzik még Ausztráliából: Busselton (WA)** – Adelaide St, Busselton WA 6280,
-656 m / 100 m célegyenes, előzősáv nincs (IMG_6531–6532). Koordináta nincs meg.
-
-### Korábbi eredmények
-
-- 22 pálya beépítve a 11. koordináta-futásból (AUT 1, USA 4, AUS 4, FRA 12, GBR 1)
-- **The Loop** (Winnipeg) – Manitoba első pályája · **Woodstock Connell Park** (NB)
-- **Hippodrome de Villereal** (FRA)
-- 11 kanadai pálya hossz-adata (Standardbred Canada, mérföld→méter)
-- 7 ausztrál pálya technikai adata (Bathurst, Bendigo, Ballarat, Cranbourne,
-  Bunbury, Devonport, Cowra) – **ezek KÉSZEK, ne bántsd**
-- **Cal Expo → `closed`** (2025.05.02.) + **Big Fresno Fair** felvéve
-- **Flamboro Downs koordinátája javítva** – 4,3 km-rel el volt tolva
-
-### Három téves riasztás megjelölve a `note`-ban
-
-A havi ellenőrzés SÚLYOS-ként jelzi őket, de **a mi adatunk a helyes**:
-
-| Pálya | Miért téves |
+| Mező | Kitöltve |
 |---|---|
-| Shenandoah Downs (USA) | A szkript a nyugat-virginiai, 1976-ban bezárt azonos nevűhöz párosít |
-| Porin ravirata (FIN) | A Wikidata koordinátája hibás (Luvia környékére mutat) |
-| Ippodromo della Favorita (ITA) | A Wikidata `P576` elavult – 2021-ben újranyitott |
-
-### Megoldott kódhibák
-
-- **A Pályák menü** azért nem működött, mert az `index.html`-ben a
-  `<script src="js/app.js">` **a `#legalModal` div ELŐTT** áll → a
-  `getElementById('legalModal').addEventListener(...)` `null`-on hívott metódust
-  → top-level `TypeError` → minden alatta lévő `let`/`const` inicializálatlan maradt.
-  Javítva: `esemenytKot()` segédfüggvény + `aktualisNyelv` a fájl tetejére víve.
-- **A `#tracksPanel`** bezárt állapotban elnyelte a koppintást (z-index 800,
-  csak `transform`-mal eltolva) → `pointer-events: none` + `visibility: hidden`.
-- **A `wrangler.jsonc` nem tűri a kommenteket** → `[ERROR] ValueExpected`.
-- **A régió-színezés (állam/tartomány) el lett vetve** – vizuálisan nem vált be.
-  A `region` mező benne maradt az adatban, de sehol nem használjuk.
-- **Fejléc keskenyítve**: 64px (asztali) / 56px (álló) / 44px (fekvő), egysoros.
-
-### Elvetett források (megvizsgálva, nem éri meg)
-
-- **finn `hippos.fi`** – nincs központi táblázat, 25 pályából 2-nél van méter-adat
-- **német `hvtonline.de`** – versenynaptár, nem műszaki adatlap
-- **Casino City (WA-pályák)** – két, 65 km-re lévő városra (Collie, Bridgetown)
-  gyakorlatilag azonos hosszúsági fokot adott (~116.1587°). Önálló forrásként
-  NE fogadjuk el WA-pályáknál.
-
-### UI-módosítás (2026-08-08)
-
-- `POLY_ALT_CLICK` (kattintáskori kiemelkedés magassága a globuszon):
-  `0.075` → **`0.0375`** (a korábbi érték fele, felhasználói kérésre).
-  A `POLY_ALT_BASE` (0.008) és `POLY_ALT_HOVER` (0.025) változatlan.
+| `city` | **100%** (672) |
+| `lat` / `lng` | **100%** (671 — a 672. szándékosan üres) |
+| `direction` | 96% (648) |
+| `operatorSite` | 81% (547) |
+| `length` | 72% (485) |
+| `note` | 58% (392) |
+| `ownSite` | 37% (251) |
+| `founded` | **26%** (177) ← a legnagyobb hiány |
 
 ---
 
-## 5. AZ ÚJ BESZÉLGETÉS INDÍTÁSA
+## 2. AMI KÉSZ
 
-**Töltsd fel a PROJEKT tudásbázisába (nem csak a csevegésbe):**
-1. `app.js` (393 pálya, a `POLY_ALT_CLICK` javítással)
-2. ez a fájl (`ATADAS.md`)
+### Az európai lefedettség LEZÁRVA (2026-11-28)
 
-**A csevegésbe, ha az adott feladathoz kell:**
-- `uj_palyak.json`, `javaslatok.json` – jelöltlistához (FRA és AUS nélkül
-  dolgozzuk fel, lásd 2. pont)
-- a Dániel által ellenőrzött cím-lista (Excel) – a koordináta-kereső
-  szkripthez
-- `verify.mjs` – ha a szkriptet szét kell választani a három új eszközre
-- `index.html`, `styles.css` – ha UI-hoz nyúlunk
-- képernyőképek – **külön képként**, ZIP-ből nem olvashatók
+Részletesen: `claude/europai-hianyok.md`.
 
-**Indító üzenet:** „Racecourse360, folytatjuk. Olvasd el az ATADAS.md-t.
-Kezdjünk neki a [verify.mjs szétválasztásának / koordináta-szkriptnek /
-felfedező szkriptnek] – választd ki, melyikkel."
+A UET 21 tagországa plusz a felfüggesztett Oroszország mind bent van, rajtuk kívül öt
+UET-en kívüli ország is (Lengyelország, Szlovákia, Lettország, Románia, Ukrajna).
+**Nincs több európai hiány.**
+
+Az utolsó két tétel:
+
+- **Portugália** (11-27, 5 pálya) — a 33. ország. Korábban tévesen kizártnak jelöltem,
+  pedig a bizonyíték a saját gyűjtőlistánkon volt: a *Liga Portuguesa de Trote e
+  Galope* nevében benne van a *trote*.
+- **Szerbia** (11-28, 2 → 14 pálya) — a szövetség HTML-oldalai nem lekérhetők
+  (https→http hurok), de a `/2026/upis/` alatti nevezési lapok igen, és azok hivatalos
+  dokumentumok. Belgrád ügetőként `closed` lett: a pálya saját naptárában 2025-ben és
+  2026-ban mind a 69 megnézett futam galopp volt. A „Srpski kasački derbi" vándorol
+  (92–93. Szabadka, 98. Sombor, 99. Ada), ezért került ki Belgrádról.
+
+### Státuszszabály eldöntve (2026-11-27)
+
+Teljes leírás: `claude/statusz-szabaly.md`. A lényeg:
+
+- `active` = évi **legalább két** versenynap a hivatalos naptárban
+- `inactive` (narancs) = felfüggesztve **vagy időszakos** (évi kettőnél kevesebb nap)
+  **vagy** szezonon kívül — *tudjuk, hogy fut, de nem érdemben*
+- `unknown` (sárga) = *nem tudjuk, fut-e egyáltalán*
+- `closed` / `historical` határvonala **kizárólag a dátum, 2010-es vágással** — nem az,
+  hogy a pálya fizikailag megvan-e
+
+### Technikai átvilágítás (2026-11-28)
+
+Négy valós hiba javítva, részletesen a commit-üzenetben (`b706142c`):
+
+1. **Az országhatárok semmihez sem voltak rögzítve.** A `data/countries.geojson`
+   tartalék fájl nem létezett; a földgömb határai három idegen GitHub-másolaton
+   múltak. Bemásolva, és most ez az első forrás.
+2. **A földgömb-textúrák** a `three-globe` csomag `/example/` demómappájából jöttek,
+   verzió nélkül. Saját kiszolgálásba kerültek (`assets/globe/`), változatlan
+   felbontásban.
+3. **A Leaflet hiánya megölte az egész oldalt.** A `markerLayerGroup` modulszinten,
+   ellenőrzés nélkül jött létre; CDN-kiesésnél `L is not defined` állította meg a
+   szkriptet, vagyis a keresés és az adatlapok is. Levédve, méréssel igazolva.
+4. **A `dist/` mappa** (5552 fájl, 45 MB elavult build) élesben kiszolgálta a kivett
+   japán, kínai és arab oldalakat, kikerülve a saját 301-es átirányításunkat. Törölve;
+   a Worker és a `robots.txt` külön is tiltja.
+
+A `globe.gl` verzióra rögzítve (2.46.2). A kontraszt a teljes kezdőlapon megfelel a
+WCAG AA szintnek.
+
+---
+
+## 3. MI VAN HÁTRA
+
+### 3.1 A három szekció oldalai nincsenek legenerálva
+
+A főmenü hivatkozik a `/{nyelv}/history/`, `/{nyelv}/races/` és `/{nyelv}/breeding/`
+címekre, de ezek **404-et adnak** — hét nyelven, 21 halott link. A szerkezetük a
+`SZEKCIOK.md`-ben le van írva.
+
+**A tartalom megvan**, Claude Docs dokumentumokként: mind a 33 ország ügetőtörténete,
+plusz „Az ügető fajta története" a `breeding` szekcióhoz. A napló és a hivatkozások:
+`claude/tortenetek-ellenorzese.md`. Csehországból két változat létezik, a kérdés
+eldöntetlen — **ezt a tulajdonos külön beszélgetésben rendezi, itt nem nyúlunk hozzá.**
+
+### 3.2 Franciaország: kb. 7 pálya, tudatosan kihagyva
+
+A LeTrot hivatalos jegyzéke hét olyan pályát ad, ami nálunk nincs: Combrée, Issigeac,
+Mamers, Marans, Saint-Ouen-des-Toits, Saint-Pierre-en-Auge, Vesoul. **Tulajdonosi
+döntés: nem mennek fel.** A létezésük bizonyított, de a helyük nem: a Places ötnél
+semmilyen pályát nem talált, Vesoulnál a megadott cím a versenytársaság irodája.
+Jelölő a rossz helyen félrevezetőbb, mint a hiányzó jelölő.
+
+A **francia naptár-összevetés** is hátravan a gyanús kispályákra: nincs olyan hivatalos
+dokumentum, ami pályánként megadná az évi ügető versenynapokat. A kétnapos küszöb miatt
+az érintettek **narancsok** lennének, nem sárgák.
+
+### 3.3 Nyitott egyedi tételek
+
+- **Bečej (SRB)** — van hivatalos 2026-os versenynapja, de a helye nem beazonosítható
+  („a radarállomás melletti hipodrom"). Rekord megvan, pötty nincs.
+- **Berck (FRA)** — a kézi lapon 50.523915/1.606323, én 50.402376/1.586595-re
+  javítottam. Ha a kézi érték a helyes, vissza kell állítani.
+- **Leskovac (SRB)** — van hivatalos versenynapja, de az értékelések szerint „elhagyatott
+  telek". Egy év múlva újranézni.
+- **Gröbming (AUT)** — aktív, de csak másodlagos forrásból.
+- **Németország 11 üres `direction` mezője** — szándékosan üres, tulajdonosi döntésre vár.
+- **Canberra (EPIC), Williams, Warwick** — túlélő Wikidata megszűnés-jelzés.
+- **Horvátország** — van szövetség és állami támogatás, de egyetlen dokumentum sem jelöl
+  ki pályát. A `uj_palyak.json`-ban vár.
+
+### 3.4 Két hiányzó adatmező
+
+Nincs `closedYear` és nincs `raceDaysPerYear`. Emiatt **sem a 2010-es szabály, sem a
+kétnapos küszöb nem ellenőrizhető gépileg** — a dátum és a versenyszám ma csak a `note`
+szövegében van. A `statusz.mjs` ezért csak az active/inactive/unknown tengelyen javasol.
+
+### 3.5 Infrastruktúra
+
+- **A `tile.openstreetmap.org` kereskedelmi korlátozása** nyitott kockázat; a kódban
+  ott a figyelmeztetés. Reklámbevétel mellett saját csempeszolgáltató kell.
+- **A kezdőlap első betöltése ~3,5 MB**, ebből 2,7 MB a földgömb-textúra. Tudatos
+  döntés: a képminőséget nem rontjuk.
+
+---
+
+## 4. ADATSZABÁLYOK
+
+1. **Koordinátát SOHA nem tippelünk.** Ha nincs megerősíthető pont, a rekord a
+   gyűjtőlistán marad, vagy koordináta nélkül — de akkor nem látszik a térképen.
+2. **Hivatalos forrásból egyetlen forrás is elég** (szövetségi oldal, fogadószolgáltató,
+   versenynaptár, a pálya saját oldala, állami nyilvántartás). Nominatim/OSM, Wikidata,
+   Wikipédia és sajtó esetén továbbra is két független forrás kell.
+3. **A hivatalos sem egyenlő a pontossal.** Egy hivatalos jegyzék azt bizonyítja, hogy a
+   pálya létezik — nem azt, hogy a megadott cím a tényleges helye. Igazolt eset a LeTrot
+   és a HRA pályalistája is. Részletesen: `claude/forras-szabaly.md`.
+4. **A `status` mezőt soha nem gépeljük automatikusan.** A gépi ellenőrzés javasol, nem ír.
+5. **Semmit nem törlünk véglegesen.** Ami lekerül az élő adatbázisból, teljes tartalommal
+   átmegy az `uj_palyak.json`-ba, indoklással és dátummal.
+6. **Bezárt pályát nem törlünk** — történeti értéke van.
+7. **Edzőpálya nem versenypálya.** Hivatalos versenynap nélkül nem megy a térképre.
+8. **A gyomlálás szabálya:** akinek **nulla** versenynapja van a hivatalos naptárban, az
+   kerül ki. Akinek van, bent marad — ha csak egy is, akkor narancsként.
+9. **A bizonyíték hiánya nem a hiány bizonyítéka.** Ha egy forrás nem érhető el, abból
+   nem következik, hogy a pálya megszűnt. (A `statusz.mjs` ezt a hibát követte el a
+   Meltonnál, ami közben az A.G. Hunter Cup otthona.)
+10. **Országos irányszabály NEM alkalmazható** Franciaországra, Németországra, Svájcra és
+    Csehországra — ezeknél bizonyítottan vegyes az irány. Máshol, adat híján, balkéz.
+11. **A szlug adatmező: egyszer születik, soha nem változik.**
+
+---
+
+## 5. ESZKÖZÖK
+
+| Fájl | Mit tud |
+|---|---|
+| `tools/integritas.mjs` | **Újrafuttatható adatbázis-ellenőrzés**, hálózat nélkül: `node tools/integritas.mjs`. Dupla slug, közeli koordináták országon belül, országon kívüli pont, hiányzó mezők, érvénytelen status/direction. Ez találta meg az öt téves francia koordinátát és három duplikátumot. |
+| `tools/statusz.mjs` | Státusz-ellenőrzés szövetségi naptárakból. Az `app.js`-t soha nem írja át. |
+| `tools/verify.mjs` | Rekord-ellenőrzés. |
+| `tools/generator.mjs` | A statikus oldalak generálása — **a gyökérbe ír, nem `dist/`-be.** |
+| `.github/workflows/` | `generator.yml`, `havi-ellenorzes.yml`, `statusz-ellenorzes.yml`, `koordinata-gyujtes.yml`. **Az Actions az egyetlen hálózatképes környezet**, és az artifact-letöltés tiltott, ezért az eredményt a logba vagy a step-summary-ba kell írni. |
+
+---
+
+## 6. VISSZATÉRŐ HIBÁK — ERRE FIGYELJ
+
+### 6.1 Az elavult másolat
+
+Ez a projekt legmakacsabb hibatípusa. 2026-11-29-i átvilágításkor **hat helyen** adott
+különböző választ ugyanarra a kérdésre, hogy mekkora az adatbázis: 393, 655, 660 és 672.
+Amit tudni kell róla:
+
+- **Ne tegyél adatfájlt a projekt tudásbázisába külön dokumentumként.** A GitHub-szinkron
+  hozza a repót; a kézi másolat befagy.
+- **Ha egy dokumentumban szám van, az elavul.** Változtatás után a `claude/` alatti
+  dokumentumok számblokkjait is frissíteni kell, nem csak a kódot.
+- **A `javaslatok.json` és az `uj_palyak.json` munkafájlok**, és ellentmondanak az élő
+  adatbázisnak (142, illetve 118 ponton). Ez szándékos — de keresésnél úgy jöhetnek
+  vissza, mintha tények volnának. Mindig az `app.js` dönt.
+
+### 6.2 A válasz gyakran a saját adatunkban van
+
+Háromszor fordult elő, hogy a hiányzó információ már nálunk volt, csak nem olvastuk ki:
+a lazdijai jegyzet maga írta, hogy Litvániában két pálya fut; a Red Shores jegyzete maga
+írta, hogy a szövetségi név Charlottetown Driving Park; a portugál tételek a *Liga
+Portuguesa de Trote e Galope*-ra hivatkoztak, miközben Portugáliát kizártnak jelöltem.
+**Új pálya keresése előtt fésüld át a gyűjtőlistát és a meglévő jegyzeteket.**
+
+### 6.3 A szomszéd pontja
+
+Hat francia koordináta volt téves, mind ugyanazzal a mintával: a kispálya megkapta a
+nagyobb szomszédja pontját, miközben a szomszéd a sajátján maradt. Nem csere történt,
+hanem kimaradt kitöltés, amit a szomszéd értékével pótoltak. A legdurvább Marseille
+Borély volt, 292 km-rel elvetve — és **átment az integritás-ellenőrzésen is**, mert
+Franciaország befoglaló téglalapja a tengerentúli megyék miatt nagyon bő.
