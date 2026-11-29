@@ -220,7 +220,9 @@ Az `orszagok.json` váza elkészült (slug + units + magyar és angol név).
 
 > **2026-11-29:** itt korábban „29 ország" állt. Az adatbázis azóta **33 országot**
 > tartalmaz. Konkrét szám helyett érdemes az `app.js`-ből olvasni, különben ez a sor
-> újra elavul. Hiányzik még:
+> újra elavul.
+
+Hiányzik még:
 
 - a 8 további nyelv országnevei (`null` értékek)
 - az 521 pálya `slug` mezője — ezt a generátor első futása javasolhatja,
