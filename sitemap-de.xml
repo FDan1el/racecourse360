@@ -261,7 +261,6 @@
   <url><loc>https://racecourse360.com/de/tracks/france/hippodrome-de-viseo/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/italy/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/italy/ippodromo-di-tor-di-valle/</loc></url>
-  <url><loc>https://racecourse360.com/de/tracks/italy/ippodromo-mori/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/italy/ippodromo-di-agnano/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/italy/ippodromo-snai-san-siro-trotto/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/italy/ippodromo-dell-arcoveggio/</loc></url>
@@ -289,7 +288,6 @@
   <url><loc>https://racecourse360.com/de/tracks/italy/ippodromo-cesare-fiaschi/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/italy/ippodromo-del-candiano/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/finland/</loc></url>
-  <url><loc>https://racecourse360.com/de/tracks/finland/metsamaki-racetrack/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/finland/haapajarven-ravirata/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/finland/halsuan-ravirata/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/finland/harman-ravirata/</loc></url>
@@ -326,6 +324,14 @@
   <url><loc>https://racecourse360.com/de/tracks/finland/laivakankaan-ravirata/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/finland/metsamaen-ravirata/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/finland/ylivieskan-ravirata-keskinen/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/finland/varnes-hippos/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/finland/kilpakorven-ravirata/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/finland/hiekkasarkkien-ravirata/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/finland/kauhavan-ravirata/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/finland/kemijarven-ravirata/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/finland/huhdannevan-ravirata/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/finland/hiekan-hippos/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/finland/hannolanpellon-ravirata/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/norway/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/norway/bjerke-travbane/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/norway/bergen-travpark/</loc></url>
@@ -338,6 +344,7 @@
   <url><loc>https://racecourse360.com/de/tracks/norway/sorlandets-travpark/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/norway/leangen-travbane/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/norway/drammen-travbane/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/norway/varig-orkla-arena/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/poland/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/poland/tor-wyscigow-konnych-sluzewiec/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/poland/wroclawski-tor-wyscigow-konnych-partynice/</loc></url>
@@ -423,7 +430,6 @@
   <url><loc>https://racecourse360.com/de/tracks/canada/fredericton-raceway/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/canada/woodstock-connell-park/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/canada/st-john-s-racing-entertainment-centre/</loc></url>
-  <url><loc>https://racecourse360.com/de/tracks/canada/charlottetown-driving-park/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/canada/greenwood-raceway/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/canada/thorncliffe-park-raceway/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/australia/</loc></url>
@@ -504,7 +510,6 @@
   <url><loc>https://racecourse360.com/de/tracks/australia/ouyen/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/australia/parkes/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/australia/penrith/</loc></url>
-  <url><loc>https://racecourse360.com/de/tracks/australia/redcliffe-redcliffe-showgrounds/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/australia/riverina-paceway/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/australia/robinvale/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/australia/rockhampton/</loc></url>
@@ -525,7 +530,6 @@
   <url><loc>https://racecourse360.com/de/tracks/australia/townsville/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/australia/trayning/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/australia/victor-harbor/</loc></url>
-  <url><loc>https://racecourse360.com/de/tracks/australia/wagga/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/australia/wagin/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/australia/wangaratta/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/australia/wanneroo/</loc></url>
@@ -581,10 +585,17 @@
   <url><loc>https://racecourse360.com/de/tracks/austria/trabrennbahn-baden/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/austria/magna-racino-ebreichsdorf/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/austria/trabrennbahn-edelhof/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/austria/trabrennbahn-lafferhof/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/austria/trabrennbahn-altheim/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/austria/trabrennbahn-grobming/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/netherlands/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/netherlands/victoria-park-wolvega/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/netherlands/alkmaar-zeturf-arena/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/netherlands/draf-en-renbaan-duindigt/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/netherlands/draf-en-renbaan-emmeloord/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/netherlands/drafbaan-joure/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/netherlands/grasbaan-eenrum/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/netherlands/grasbaan-aduard/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/spain/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/spain/hipodromo-son-pardo/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/spain/hipodrom-de-manacor/</loc></url>
@@ -597,6 +608,7 @@
   <url><loc>https://racecourse360.com/de/tracks/belgium/hippodroom-kuurne/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/belgium/hippodroom-waregem/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/belgium/hippodroom-tongeren-jeker/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/belgium/wellington-renbaan-oostende/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/great-britain/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/great-britain/york-raceway/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/great-britain/tir-prince-raceway/</loc></url>
@@ -620,8 +632,11 @@
   <url><loc>https://racecourse360.com/de/tracks/ireland/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/ireland/portmarnock-raceway/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/ireland/annaghmore-raceway/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/ireland/lyre-raceway/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/lithuania/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/lithuania/lazdijai-hippodrome-bukta/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/lithuania/sirvintu-hipodromas/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/lithuania/dusetu-hipodromas/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/latvia/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/latvia/pusmucovas-skrejcels/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/latvia/robeznieku-skrejcels/</loc></url>
@@ -636,6 +651,18 @@
   <url><loc>https://racecourse360.com/de/tracks/serbia/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/serbia/beogradski-hipodrom/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/serbia/hipodrom-subotica/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/serbia/hipodrom-sombor/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/serbia/gradski-hipodrom-pozarevac/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/serbia/hipodrom-kk-halas-jozef/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/serbia/hipodrom-srbobran/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/serbia/hipodrom-pancevo/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/serbia/hipodrom-omoljica/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/serbia/hipodrom-smajac/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/serbia/hipodrom-kk-despotovo/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/serbia/hipodrom-leskovac/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/serbia/hipodrom-lozovik/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/serbia/hipodrom-ruski-krstur/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/serbia/hipodrom-becej/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/slovenia/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/slovenia/hipodrom-ljutomer/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/slovenia/hipodrom-stozice/</loc></url>
@@ -652,6 +679,9 @@
   <url><loc>https://racecourse360.com/de/tracks/switzerland/hippodrome-iena-avenches/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/switzerland/pferderennbahn-frauenfeld/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/switzerland/white-turf-st-moritz/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/switzerland/pferderennbahn-rossriet-maienfeld/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/switzerland/pferderennbahn-barmatt-fehraltorf/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/switzerland/pferderennbahn-arosa-obersee/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/ukraine/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/ukraine/kijivskij-ipodrom/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/russia/</loc></url>
@@ -670,4 +700,10 @@
   <url><loc>https://racecourse360.com/de/tracks/argentina/hipodromo-de-villa-maria/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/argentina/hipodromo-de-trote-club-alianza/</loc></url>
   <url><loc>https://racecourse360.com/de/tracks/argentina/hipodromo-de-cintra/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/portugal/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/portugal/hipodromo-de-ponte-de-lima/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/portugal/hipodromo-do-carvalho/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/portugal/hipodromo-municipal-da-maia/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/portugal/hipodromo-de-ponte-da-barca/</loc></url>
+  <url><loc>https://racecourse360.com/de/tracks/portugal/hipodromo-municipal-de-santo-tirso/</loc></url>
 </urlset>
