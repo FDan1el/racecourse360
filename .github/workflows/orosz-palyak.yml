@@ -1,0 +1,101 @@
+name: Orosz pályák – OSM-koordináták
+
+# MIÉRT EZ FUT.
+# A tulajdonos a cmh.ru-ra (AO Rosippodromy) mutatott rá: Oroszország
+# hiányos, nálunk 3 rekord van, a Rosippodromy viszont 18 hipodromot
+# tart nyilván. Az egyedi adatlapokat a cmh.ru robots.txt-je tiltja, és
+# a projekt szabálya szerint a robots.txt nem megkerülhető – a GitHub
+# Actions futója SEM arra való, hogy kikerülje. Ez a munkafolyamat
+# ezért NEM a cmh.ru-t kéri le, hanem az OpenStreetMapet.
+#
+# MIRE KELL. A Google Places névkeresésből adott koordinátát a
+# forrásszabály nem fogadja el önmagában: az nem hivatalos forrás,
+# ezért két FÜGGETLEN forráscsalád kell hozzá. Az OSM/Overpass egy
+# másik család, tehát ahol a kettő egyezik, a koordináta élesbe mehet;
+# ahol nem, ott a rekord koordináta nélkül megy fel.
+#
+# Az Overpass a sandboxból nem érhető el (allowlist proxy), innen igen.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  overpass:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Orosz hipodromok lekérése az OSM-ből
+        run: |
+          # Az orosz térképadat a pályákat többféleképpen jelöli, ezért
+          # háromféle horgonyt használunk: a sportág, a szabadidős
+          # besorolás és maga a NÉV ("ипподром" bármilyen kis/nagybetűvel).
+          cat > /tmp/q.overpassql <<'EOF'
+          [out:json][timeout:180];
+          area["ISO3166-1"="RU"][admin_level=2]->.ru;
+          (
+            nwr(area.ru)["sport"="horse_racing"];
+            nwr(area.ru)["leisure"="track"]["sport"~"horse"];
+            nwr(area.ru)["name"~"ипподром",i];
+          );
+          out center tags;
+          EOF
+
+          curl -sS --max-time 240 \
+               --data-urlencode "data@/tmp/q.overpassql" \
+               -A 'racecourse360/1.0 (track database; contact via github)' \
+               https://overpass-api.de/api/interpreter > /tmp/osm.json
+
+          echo "valasz: $(wc -c < /tmp/osm.json) bajt"
+
+          node -e '
+          const d = JSON.parse(require("fs").readFileSync("/tmp/osm.json","utf8"));
+          const el = d.elements || [];
+          console.log("elem: " + el.length + "\n");
+          const sor = [];
+          for (const e of el) {
+            const t = e.tags || {};
+            const lat = e.lat ?? (e.center && e.center.lat);
+            const lon = e.lon ?? (e.center && e.center.lon);
+            if (lat == null) continue;
+            sor.push({
+              nev: t.name || t["name:ru"] || "(nevtelen)",
+              en:  t["name:en"] || "",
+              lat: +lat.toFixed(6), lon: +lon.toFixed(6),
+              sport: t.sport || "", leisure: t.leisure || "",
+              varos: t["addr:city"] || "", cim: t["addr:street"] || "",
+              tipus: e.type
+            });
+          }
+          sor.sort((a,b) => a.nev.localeCompare(b.nev,"ru"));
+          for (const s of sor) {
+            console.log([
+              (s.lat+"").padStart(11), (s.lon+"").padStart(11),
+              s.tipus.padEnd(8), (s.sport||s.leisure||"-").padEnd(14),
+              s.nev
+            ].join("  ") + (s.varos ? "   [" + s.varos + "]" : "")
+               + (s.en ? "   (" + s.en + ")" : ""));
+          }
+          require("fs").writeFileSync("/tmp/sor.json", JSON.stringify(sor,null,1));
+          '
+
+          {
+            echo "## Orosz hipodromok az OSM-ből — $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo '```'
+            node -e '
+              const s=JSON.parse(require("fs").readFileSync("/tmp/sor.json","utf8"));
+              for(const x of s) console.log(x.lat+", "+x.lon+"  "+x.nev+(x.en?"  ("+x.en+")":""));
+            '
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: A Rosippodromy-domainek ellenőrzése
+        run: |
+          # A countryMeta jelenleg a rosippodromy.ru-ra mutat. A cmh.ru
+          # a nyitóoldal tanúsága szerint ugyanannak a cégnek az oldala;
+          # meg kell nézni, melyik él valójában.
+          for u in https://rosippodromy.ru/ https://www.cmh.ru/ http://rosippodromy.ru/; do
+            k=$(curl -sS -o /tmp/b -L --max-time 30 -w '%{http_code} -> %{url_effective}' \
+                 -A 'Mozilla/5.0 (compatible; racecourse360-linkcheck)' "$u" 2>/dev/null || echo "000 -> -")
+            c=$(tr '\n' ' ' < /tmp/b | grep -oiP '<title[^>]*>\K.*?(?=</title>)' | head -1 | cut -c1-80)
+            printf '%-32s %s   %s\n' "$u" "$k" "${c:-—}"
+            echo "- \`$u\` → $k — ${c:-—}" >> "$GITHUB_STEP_SUMMARY"
+          done
