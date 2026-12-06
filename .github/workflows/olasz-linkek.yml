@@ -3,16 +3,14 @@ name: Olasz linkek ellenőrzése
 # Egyszeri diagnosztika. A sandboxból a curl nem jut ki az internetre
 # (allowlist proxy), ezért a linkellenőrzés itt fut le.
 #
-# HARMADIK KÖR. A 2. kör két tanulsága vezet ide:
-#
-#  1. A "halott" nem mindig halott. A nordestippodromi.com https-en 000,
-#     HTTP-n viszont 200 és él (Treviso, Trieszt, Ferrara). Ugyanez a
-#     Valentiniánál. Ezért itt minden kiesett domaint újrapróbálunk
-#     sima http-vel is, mielőtt nemlétezőnek mondanánk.
-#  2. A 200 önmagában semmit nem bizonyít. Az ippodromocapannelle.it
-#     27 kB tiszta reklám-JavaScript cím nélkül, a sesana.it pedig az
-#     Aruba domainvásárló kosarára dob át – egyik sem pálya. A valódi
-#     Capannelle-oldal a turismoroma.it szerint egy roma.it aldomain.
+# NEGYEDIK KÖR – ÜZEMELTETŐK. Kiderült, hogy a Capannelle üzemeltetője
+# már NEM a HippoGroup: a céget 20 M eurós tartozás után kitették, az
+# Államtanács megerősítette az elutasítást, és a pályát Roma Capitale a
+# saját in-house cégére, a Zètemára bízta (versenyek újra 2026-09-04-től).
+# Nálunk viszont négy rekordnál is HippoGroup szerepel üzemeltetőként.
+# Ezért itt a hálózati oldalak SAJÁT szövegét olvassuk ki: melyik pályát
+# vallja magáénak. Az üzemeltető-mező ugyanúgy állítás, mint a link –
+# ha a forrás ellentmond neki, javítani kell.
 
 on:
   workflow_dispatch:
@@ -23,76 +21,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Linkek tesztelése
+      - name: Üzemeltetői oldalak kiolvasása
         run: |
           cat > /tmp/urlek.txt <<'EOF'
-          # --- a Capannelle valódi oldala (turismoroma.it szerint) ---
-          https://ippodromocapannelle.roma.it/
-          https://ippodromocapannelle.roma.it/corse
-          # --- https-en elbukott domainek ÚJRA, http-vel ---
-          http://www.ippodromodelmediterraneo.it/
-          http://www.ippodromodeisauri.it/
-          http://www.ippodromosanmarone.it/
-          http://www.arcoveggio.it/
-          http://www.ippodromodelsavio.it/
-          http://www.ippodromosesana.it/
-          http://www.ippodromosantartemio.it/
-          http://www.ippodromocandiano.it/
-          http://www.ippodromofiaschi.it/
-          http://www.ippodromodellafavorita.it/
-          http://www.ippodromomontebello.it/
-          http://www.ippodromocesarefiaschi.it/
-          # --- a már meglévők http-ellenőrzése (nehogy másik is néma legyen) ---
+          https://www.hippogroup.it/
+          https://www.hippogroupcesenate.it/
+          https://www.ippodromisnai.it/
           http://www.nordestippodromi.com/
-          https://www.ippodromodeifiori.com/
           EOF
 
-          {
-            echo "## Olasz linkek, 3. kör — $(date -u '+%Y-%m-%d %H:%M UTC')"
-            echo
-          } >> "$GITHUB_STEP_SUMMARY"
+          echo "## Üzemeltetői oldalak — $(date -u '+%Y-%m-%d %H:%M UTC')" >> "$GITHUB_STEP_SUMMARY"
 
           while read -r u; do
             case "$u" in ''|\#*) continue;; esac
 
-            test=$(curl -sS -L --max-time 30 \
+            torzs=$(curl -sS -L --max-time 30 \
                      -A 'Mozilla/5.0 (compatible; racecourse360-linkcheck)' \
-                     -w '\n@@%{http_code}@@%{url_effective}@@' \
-                     "$u" 2>/dev/null) || test=$'\n@@000@@-@@'
+                     "$u" 2>/dev/null) || torzs=''
 
-            meta=${test##*$'\n'@@}
-            kod=${meta%%@@*}
-            maradek=${meta#*@@}
-            veg=${maradek%%@@*}
-            torzs=${test%$'\n'@@*}
-
-            cim=$(printf '%s' "$torzs" | tr '\n' ' ' \
-                  | grep -oiP '<title[^>]*>\K.*?(?=</title>)' | head -1 \
-                  | sed 's/[[:space:]]\+/ /g; s/^ //; s/ $//' | cut -c1-90)
-            [ -z "$cim" ] && cim='(nincs title)'
-
-            # A <script> és <style> blokkokat kidobjuk, hogy a LÁTHATÓ
-            # szöveg maradjon – a 2. körben a nyers törzs eleje még
-            # mindig JavaScript volt, és nem mondott semmit a tartalomról.
+            # Hosszabb kivonat, mint eddig: a hálózati oldalak a menüben
+            # sorolják fel a pályáikat, az pedig a törzs elején van.
             szoveg=$(printf '%s' "$torzs" \
                      | perl -0777 -pe 's{<(script|style|noscript)\b.*?</\1>}{ }gsi;
                                         s{<!--.*?-->}{ }gs;
                                         s{<[^>]*>}{ }gs;
                                         s{&nbsp;}{ }g;
                                         s{\s+}{ }g' \
-                     | cut -c1-300)
-            [ -z "$szoveg" ] && szoveg='(üres törzs)'
-
-            meret=$(printf '%s' "$torzs" | wc -c)
+                     | cut -c1-1400)
 
             {
               echo "### \`$u\`"
-              echo "- **HTTP $kod**, $meret bájt, végső cím: \`$veg\`"
-              echo "- title: $cim"
-              echo "- szöveg: $szoveg"
-              echo
+              echo '```'
+              echo "$szoveg"
+              echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
 
-            printf '\n=== %s\n    HTTP %s | %s bajt | -> %s\n    TITLE: %s\n    TXT:   %s\n' \
-              "$u" "$kod" "$meret" "$veg" "$cim" "$szoveg"
+            printf '\n======== %s\n%s\n' "$u" "$szoveg"
           done < /tmp/urlek.txt
