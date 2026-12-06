@@ -487,6 +487,10 @@ a[href^="mailto:"]:hover { color: var(--accent-strong); text-decoration: underli
    jelölőt a térképről, és egy szűkebb, halványabb színes fény.
    Így a pöttyök egymás mellett is külön maradnak. */
 .track-marker.active   { background-color: #22c55e; box-shadow: 0 1px 2px rgba(0,0,0,.45), 0 0 6px rgba(34,197,94,.55); }
+/* IDŐSZAKOS és FELFÜGGESZTVE ugyanazt a narancsot kapja: a térképen
+   mindkettő azt jelenti, hogy a pálya létezik, de nem fut rendesen.
+   A különbség az adatlap címkéjén látszik, nem a pöttyön. */
+.track-marker.periodic,
 .track-marker.inactive { background-color: #d97706; box-shadow: 0 1px 2px rgba(0,0,0,.45), 0 0 6px rgba(217,119,6,.55); }
 .track-marker.unknown  { background-color: #fde047; box-shadow: 0 1px 2px rgba(0,0,0,.45), 0 0 7px rgba(253,224,71,.6); }
 .track-marker.closed   { background-color: #ef4444; box-shadow: 0 1px 2px rgba(0,0,0,.45), 0 0 6px rgba(239,68,68,.55); }
@@ -578,6 +582,7 @@ a[href^="mailto:"]:hover { color: var(--accent-strong); text-decoration: underli
   margin-left: 3px;
 }
 .popup-status.active { background: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,0.7); }
+.popup-status.periodic,
 .popup-status.inactive { background: #d97706; box-shadow: 0 0 6px rgba(217,119,6,0.7); }
 .popup-status.unknown { background: #fde047; box-shadow: 0 0 7px rgba(253,224,71,0.9); }
 .popup-status.closed { background: #ef4444; box-shadow: 0 0 6px rgba(239,68,68,0.7); }
@@ -1043,7 +1048,9 @@ a[href^="mailto:"]:hover { color: var(--accent-strong); text-decoration: underli
 .tp-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
 .st-active .tp-dot { background: #22c55e; }
 .st-active { color: #22c55e; }
+.st-periodic .tp-dot,
 .st-inactive .tp-dot { background: #d97706; }
+.st-periodic,
 .st-inactive { color: #d97706; }
 .st-unknown .tp-dot { background: #fde047; }
 .st-unknown { color: #fde047; }

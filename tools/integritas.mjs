@@ -48,7 +48,7 @@ const BBOX = {
     PRT: [30.0, 42.2, -31.3, -6.2],
 };
 
-const JO_STATUS = new Set(['active', 'inactive', 'unknown', 'closed', 'historical']);
+const JO_STATUS = new Set(['active', 'periodic', 'inactive', 'unknown', 'closed', 'historical']);
 const JO_IRANY = new Set(['left', 'right', null]);
 
 const hibak = [];
