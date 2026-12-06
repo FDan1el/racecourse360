@@ -4667,6 +4667,27 @@
   ],
   "RUS": [
     {
+      "name": "Казанский ипподром",
+      "city": "Kazany (Tatárföld)",
+      "region": null,
+      "slug": "kazanskiy-ippodrom",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Ипподром «Акбузат»",
+      "city": "Ufa (Baskírföld)",
+      "region": null,
+      "slug": "ippodrom-akbuzat",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Ижевский ипподром",
+      "city": "Izsevszk (Udmurtföld)",
+      "region": null,
+      "slug": "izhevskiy-ippodrom",
+      "mar_veglegesitve": true
+    },
+    {
       "name": "Центральный Московский ипподром",
       "city": "Moszkva",
       "region": null,
