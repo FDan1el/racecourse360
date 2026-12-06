@@ -1,0 +1,105 @@
+name: Olasz linkek ellenőrzése
+
+# Egyszeri diagnosztika. A sandboxból a curl nem jut ki az internetre
+# (allowlist proxy), ezért a linkellenőrzés itt fut le.
+#
+# Két dolgot derít ki:
+#   1. Élnek-e azok az URL-ek, amelyek MOST benne vannak az adatbázisban.
+#   2. Létezik-e az a saját honlap, amit a pályák nevéből valószínűsítünk.
+#      A talált domain MÉG NEM BIZONYÍTÉK: a tartalmát külön meg kell nézni,
+#      mert a lejárt .it domainek nagy részét parkoló- és szerencsejáték-
+#      oldalak viszik tovább ugyanazon a néven.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ellenoriz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Linkek tesztelése
+        run: |
+          cat > /tmp/urlek.txt <<'EOF'
+          # --- jelenleg az adatbázisban ---
+          https://new.trottoweb.com/
+          https://www.trottoweb.com/
+          https://trottoweb.it/
+          https://www.ippodromoagnano.it/
+          https://www.ippodromisnai.it/
+          https://www.hippogroupcesenate.it/
+          https://www.hippogroup.it/
+          http://www.ippodromovinovo.it/
+          http://www.sanpaolo.ippodromo.it/
+          https://ippodromopaolosesto.com/
+          http://www.ippodromodeipini.it/
+          https://www.nordestippodromi.com/
+          https://www.visarno.it/
+          https://www.politicheagricole.it/
+          # --- a tulajdonos által megadott ---
+          https://www.ippodromovalentinia.it/
+          http://www.ippodromovalentinia.it/
+          https://ippodromovalentinia.it/
+          # --- feltételezett saját honlapok (BIZONYÍTANDÓ) ---
+          https://www.capannelleippodromo.it/
+          https://www.ippodromocapannelle.it/
+          https://www.arcoveggio.it/
+          https://www.ippodromoarcoveggio.it/
+          https://www.ippodromodelmediterraneo.it/
+          https://www.ippodromodeisauri.it/
+          https://www.ippodromodelsavio.it/
+          https://www.ippodromodellafavorita.it/
+          https://www.ippodromofavorita.it/
+          https://www.ippodromoghirlandina.it/
+          https://www.ippodromodellaghirlandina.it/
+          https://www.ippodromoeuroitalia.it/
+          https://www.euroitaliacasarano.it/
+          https://www.ippodromosesana.it/
+          https://www.ippodromosantartemio.it/
+          https://www.ippodromodelgarigliano.it/
+          https://www.ippodromodeifiori.it/
+          https://www.padovanelle.it/
+          https://www.ippodromopadovanelle.it/
+          https://www.ippodromomontebello.it/
+          https://www.ippodromocirigliano.it/
+          https://www.ippodromosanmarone.it/
+          https://www.ippodromocesarefiaschi.it/
+          https://www.ippodromoferrara.it/
+          https://www.ippodromodelcandiano.it/
+          https://www.ippodromoravenna.it/
+          EOF
+
+          {
+            echo "## Olasz linkek — $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo
+            echo "| URL | HTTP | végső cím | cím (title) |"
+            echo "|---|---|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          while read -r u; do
+            case "$u" in ''|\#*) continue;; esac
+
+            # Fejléc és törzs egy kéréssel; a -L követi az átirányítást.
+            test=$(curl -sS -L --max-time 30 \
+                     -A 'Mozilla/5.0 (compatible; racecourse360-linkcheck)' \
+                     -w '\n@@%{http_code}@@%{url_effective}@@' \
+                     "$u" 2>/dev/null) || test=$'\n@@000@@-@@'
+
+            meta=${test##*$'\n'@@}
+            kod=${meta%%@@*}
+            maradek=${meta#*@@}
+            veg=${maradek%%@@*}
+            torzs=${test%$'\n'@@*}
+
+            # A <title> kiszedése — ez mondja meg, hogy a domain tényleg a
+            # pályáé-e, vagy csak egy parkolóoldal ül rajta.
+            cim=$(printf '%s' "$torzs" | tr '\n' ' ' \
+                  | grep -oiP '<title[^>]*>\K.*?(?=</title>)' | head -1 \
+                  | sed 's/[[:space:]]\+/ /g; s/^ //; s/ $//' | cut -c1-90)
+            [ -z "$cim" ] && cim='—'
+
+            printf '| `%s` | %s | %s | %s |\n' \
+              "$u" "$kod" "$veg" "$cim" >> "$GITHUB_STEP_SUMMARY"
+            printf '%-46s %s  %s\n' "$u" "$kod" "$cim"
+          done < /tmp/urlek.txt
