@@ -154,8 +154,11 @@ const NAPTARAK = {
                   url: 'https://www.hippos.fi/ravit/ravikalenteri/' },
                 { nev: 'Veikkaus Toto', csalad: 'fogadas', tipus: 'lista',
                   url: 'https://www.veikkaus.fi/fi/toto' }],
+    /* A https://www.trottoweb.com/ 2026-12-06-án nem felelt (időtúllépés),
+       ahogy a https://new.trottoweb.com/ sem – ez utóbbi volt az összes
+       olasz adatlapon. Az élő cím a .it: 200, "TrottoWeb - Home page". */
     ITA: () => [{ nev: 'TrottoWeb naptár', csalad: 'szovetseg', tipus: 'lista',
-                  url: 'https://www.trottoweb.com/' }],
+                  url: 'https://trottoweb.it/' }],
     /* A cseh szövetség (Česká klusácká asociace) saját oldala. Régi
        felépítésű .htm oldalak, de olvashatók, és a terminlista a teljes
        évet helyszínnel adja – ez az egyetlen hely, ahol a cseh ügetőnapok
