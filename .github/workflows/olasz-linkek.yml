@@ -3,15 +3,16 @@ name: Olasz linkek ellenőrzése
 # Egyszeri diagnosztika. A sandboxból a curl nem jut ki az internetre
 # (allowlist proxy), ezért a linkellenőrzés itt fut le.
 #
-# MÁSODIK KÖR. Az első kör hat új domaint talált 200-zal, de egy 200-as
-# válasz önmagában semmit nem bizonyít: a lejárt .it domainek nagy részét
-# parkoló- és szerencsejátékoldalak viszik tovább ugyanazon a néven, és az
-# ippodromocapannelle.it épp ÜRES címmel felelt. Ezért itt már a törzs
-# első mondatait is kiírjuk, hogy a tartalom alapján lehessen dönteni.
+# HARMADIK KÖR. A 2. kör két tanulsága vezet ide:
 #
-# Az első kör két halott linket igazolt, amelyek MOST az adatbázisban
-# vannak: new.trottoweb.com (13 rekord + a countryMeta) és
-# nordestippodromi.com (3 rekord). Itt a pótlásukat is keressük.
+#  1. A "halott" nem mindig halott. A nordestippodromi.com https-en 000,
+#     HTTP-n viszont 200 és él (Treviso, Trieszt, Ferrara). Ugyanez a
+#     Valentiniánál. Ezért itt minden kiesett domaint újrapróbálunk
+#     sima http-vel is, mielőtt nemlétezőnek mondanánk.
+#  2. A 200 önmagában semmit nem bizonyít. Az ippodromocapannelle.it
+#     27 kB tiszta reklám-JavaScript cím nélkül, a sesana.it pedig az
+#     Aruba domainvásárló kosarára dob át – egyik sem pálya. A valódi
+#     Capannelle-oldal a turismoroma.it szerint egy roma.it aldomain.
 
 on:
   workflow_dispatch:
@@ -25,41 +26,29 @@ jobs:
       - name: Linkek tesztelése
         run: |
           cat > /tmp/urlek.txt <<'EOF'
-          # --- az első körben 200-at adtak: a TARTALMUK a kérdés ---
-          https://www.ippodromocapannelle.it/
-          https://www.ippodromoghirlandina.it/
-          https://www.ippodromoeuroitalia.it/
-          https://www.ippodromodelgarigliano.it/
-          https://www.padovanelle.it/
-          https://www.ippodromocirigliano.it/
-          http://www.ippodromovalentinia.it/
-          https://trottoweb.it/
-          # --- a halott nordestippodromi.com pótlása ---
-          https://www.nordestippodromi.it/
+          # --- a Capannelle valódi oldala (turismoroma.it szerint) ---
+          https://ippodromocapannelle.roma.it/
+          https://ippodromocapannelle.roma.it/corse
+          # --- https-en elbukott domainek ÚJRA, http-vel ---
+          http://www.ippodromodelmediterraneo.it/
+          http://www.ippodromodeisauri.it/
+          http://www.ippodromosanmarone.it/
+          http://www.arcoveggio.it/
+          http://www.ippodromodelsavio.it/
+          http://www.ippodromosesana.it/
+          http://www.ippodromosantartemio.it/
+          http://www.ippodromocandiano.it/
+          http://www.ippodromofiaschi.it/
+          http://www.ippodromodellafavorita.it/
+          http://www.ippodromomontebello.it/
+          http://www.ippodromocesarefiaschi.it/
+          # --- a már meglévők http-ellenőrzése (nehogy másik is néma legyen) ---
           http://www.nordestippodromi.com/
-          https://nordestippodromi.com/
-          https://www.ippodromotreviso.it/
-          https://www.santartemio.it/
-          # --- további feltételezett saját honlapok ---
           https://www.ippodromodeifiori.com/
-          https://www.ippodromovillanova.it/
-          https://www.ippodromodelsavio.com/
-          https://www.ippodromocesena.it/
-          https://www.ippodromodelmediterraneo.com/
-          https://www.ippodromosiracusa.it/
-          https://www.ippodromolafavorita.it/
-          https://www.lafavoritaippodromo.it/
-          https://www.ippodromosesana.com/
-          https://www.sesana.it/
-          https://www.ippodromocandiano.it/
-          https://www.ippodromofiaschi.it/
-          https://www.ippodromosanmarone.com/
-          https://www.ippodromodeisauri.com/
-          https://www.arcoveggio.com/
           EOF
 
           {
-            echo "## Olasz linkek, 2. kör — $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo "## Olasz linkek, 3. kör — $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -82,14 +71,16 @@ jobs:
                   | sed 's/[[:space:]]\+/ /g; s/^ //; s/ $//' | cut -c1-90)
             [ -z "$cim" ] && cim='(nincs title)'
 
-            # A látható szöveg eleje. Ez különbözteti meg a valódi
-            # pályaoldalt a parkolóoldaltól és a fogadóirodától.
+            # A <script> és <style> blokkokat kidobjuk, hogy a LÁTHATÓ
+            # szöveg maradjon – a 2. körben a nyers törzs eleje még
+            # mindig JavaScript volt, és nem mondott semmit a tartalomról.
             szoveg=$(printf '%s' "$torzs" \
-                     | sed -e 's/<script[^>]*>.*<\/script>//gI' \
-                           -e 's/<style[^>]*>.*<\/style>//gI' \
-                     | sed -e 's/<[^>]*>/ /g' \
-                     | tr '\n' ' ' | sed 's/[[:space:]]\+/ /g; s/^ //' \
-                     | cut -c1-320)
+                     | perl -0777 -pe 's{<(script|style|noscript)\b.*?</\1>}{ }gsi;
+                                        s{<!--.*?-->}{ }gs;
+                                        s{<[^>]*>}{ }gs;
+                                        s{&nbsp;}{ }g;
+                                        s{\s+}{ }g' \
+                     | cut -c1-300)
             [ -z "$szoveg" ] && szoveg='(üres törzs)'
 
             meret=$(printf '%s' "$torzs" | wc -c)
