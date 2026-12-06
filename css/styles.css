@@ -301,13 +301,16 @@ header {
   height: 100%;
 }
 
-/* Az adatlapon (popup) valamivel nagyobb, mert ott több a hely
-   és a fejléc többi eleme is nagyobb. */
-.popup-flag .flag {
-  width: 26px;
-  height: 18px;
-  vertical-align: -3px;
-}
+/* ELTÁVOLÍTVA 2026-12-06: itt egy .popup-flag .flag szabály állt
+   26x18 px mérettel, azzal az indoklással, hogy az adatlapon több a
+   hely. Ez a szabály SOHA nem érvényesült: a zaszloHtml() sorközi
+   stílussal írja ki a 22x15 px-et, a sorközi stílus pedig erősebb az
+   osztálynál (!important nélkül nem lehet felülírni). Vagyis az
+   adatlap zászlója mindig ugyanakkora volt, mint máshol.
+   Nem növeltem meg, mert az látható változás lenne, amit senki nem
+   kért – a halott szabály viszont félrevezető, ezért kiveszem. Ha a
+   nagyobb zászló mégis kell, a zaszloHtml() sorközi méretét kell
+   átírni, nem ide visszatenni egy szabályt. */
 
 /* A legördülő nyelvválasztóban a zászló a szöveg mellett áll. */
 .dropdown-menu .flag {
@@ -608,6 +611,10 @@ a[href^="mailto:"]:hover { color: var(--accent-strong); text-decoration: underli
   max-width: 55%;
   min-width: 0;
   flex-shrink: 0;
+  /* A település első sorának magassága. A zászló ehhez igazodik,
+     ezért egy helyen kell karbantartani: ha a .popup-city
+     betűmérete vagy sorköze változik, ezt is állítani kell. */
+  --varos-sor: calc(0.78rem * 1.3);
 }
 .popup-city {
   font-size: 0.78rem;
@@ -618,7 +625,25 @@ a[href^="mailto:"]:hover { color: var(--accent-strong); text-decoration: underli
   min-width: 0;
   overflow-wrap: anywhere; /* nagyon hosszú, kötőjeles nevek is törnek */
 }
-.popup-flag { font-size: 1.25rem; line-height: 1; flex-shrink: 0; }
+/* ZÁSZLÓ A FEJLÉCBEN – IGAZÍTÁS JAVÍTVA 2026-12-06.
+   A zászló láthatóan lejjebb ült, mint mellette a településnév. Oka:
+   ez a doboz 1.25rem-es betűmérettel és 1-es sorközzel 20 px magas
+   sort nyitott, a .popup-city sora viszont csak ~16 px, és a zászló
+   sorközi vertical-align:-2px értékkel a saját alapvonala ALÁ lógott.
+   A kettő így két különböző magasságban állt.
+   Most a doboz a település ELSŐ SORÁNAK magasságát veszi fel, és
+   függőlegesen középre teszi a zászlót – vagyis a zászló közepe és a
+   szöveg közepe egy vonalban van. Flex-elemen a vertical-align nem
+   hat, ezért a sorközi stílus sem tudja elállítani.
+   Több soros településnévnél a szülő align-items:flex-start miatt a
+   zászló az ELSŐ sorhoz igazodik, nem a tömb közepéhez. */
+.popup-flag {
+  display: flex;
+  align-items: center;
+  min-height: var(--varos-sor, 1rem);
+  line-height: 1;
+  flex-shrink: 0;
+}
 
 /* --- Adatsorok --- */
 .popup-body { font-size: 0.78rem; color: #e8dcd2; line-height: 1.45; }
@@ -759,7 +784,9 @@ a[href^="mailto:"]:hover { color: var(--accent-strong); text-decoration: underli
      de a település továbbra is tördelhet - nem csonkul. */
   /* Kis kijelzőn szűkebb jobb oszlop, hogy a pálya nevének
      több hely jusson. */
-  .popup-head-right { max-width: 48%; }
+  /* A zászló igazítása a kisebb betűmérethez: a --varos-sor
+     értékét együtt kell vinni a .popup-city font-size-ával. */
+  .popup-head-right { max-width: 48%; --varos-sor: calc(0.74rem * 1.3); }
   .popup-city { font-size: 0.74rem; }
 
   /* Réteg-váltó (Műhold/Térkép): mobilon kisebb méret, sarokba igazítva */
