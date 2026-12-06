@@ -307,7 +307,7 @@ const SZOTAR = {
         nagyversenyek: "Kiemelt versenyek",
         celegyenes: "Célegyenes",
         sfGrass: "fű",
-        sfSand: "homok",
+        sfSand: "homok", sfEarth: "föld",
         sfCinder: "salak",
         sfGravel: "zúzalék",
         sfPozzolana: "puccolán",
@@ -357,7 +357,7 @@ const SZOTAR = {
         nagyversenyek: "Featured races",
         celegyenes: "Home straight",
         sfGrass: "turf",
-        sfSand: "sand",
+        sfSand: "sand", sfEarth: "dirt",
         sfCinder: "cinder",
         sfGravel: "crushed stone",
         sfPozzolana: "pozzolana",
@@ -407,7 +407,7 @@ const SZOTAR = {
         nagyversenyek: "Ausgewählte Rennen",
         celegyenes: "Zielgerade",
         sfGrass: "Gras",
-        sfSand: "Sand",
+        sfSand: "Sand", sfEarth: "Naturboden",
         sfCinder: "Schlacke",
         sfGravel: "Schotter",
         sfPozzolana: "Puzzolanerde",
@@ -457,7 +457,7 @@ const SZOTAR = {
         nagyversenyek: "Courses phares",
         celegyenes: "Ligne droite",
         sfGrass: "herbe",
-        sfSand: "sable",
+        sfSand: "sable", sfEarth: "terre",
         sfCinder: "cendrée",
         sfGravel: "gravillon",
         sfPozzolana: "pouzzolane",
@@ -507,7 +507,7 @@ const SZOTAR = {
         nagyversenyek: "Utvalda lopp",
         celegyenes: "Upplopp",
         sfGrass: "gräs",
-        sfSand: "sand",
+        sfSand: "sand", sfEarth: "jord",
         sfCinder: "slagg",
         sfGravel: "grus",
         sfPozzolana: "pozzolan",
@@ -557,7 +557,7 @@ const SZOTAR = {
         nagyversenyek: "Carreras destacadas",
         celegyenes: "Recta final",
         sfGrass: "hierba",
-        sfSand: "arena",
+        sfSand: "arena", sfEarth: "tierra",
         sfCinder: "ceniza",
         sfGravel: "grava",
         sfPozzolana: "puzolana",
@@ -607,7 +607,7 @@ const SZOTAR = {
         nagyversenyek: "Corse di rilievo",
         celegyenes: "Rettilineo finale",
         sfGrass: "erba",
-        sfSand: "sabbia",
+        sfSand: "sabbia", sfEarth: "terra",
         sfCinder: "scoria",
         sfGravel: "pietrisco",
         sfPozzolana: "pozzolana",
@@ -657,7 +657,7 @@ const SZOTAR = {
         nagyversenyek: "注目の競走",
         celegyenes: "直線",
         sfGrass: "芝",
-        sfSand: "砂",
+        sfSand: "砂", sfEarth: "ダート",
         sfCinder: "シンダー",
         sfGravel: "砕石",
         sfPozzolana: "ポッツォラーナ",
@@ -707,7 +707,7 @@ const SZOTAR = {
         nagyversenyek: "重点赛事",
         celegyenes: "终点直道",
         sfGrass: "草地",
-        sfSand: "沙地",
+        sfSand: "沙地", sfEarth: "泥地",
         sfCinder: "煤渣",
         sfGravel: "碎石",
         sfPozzolana: "火山灰",
@@ -757,7 +757,7 @@ const SZOTAR = {
         nagyversenyek: "سباقات مميزة",
         celegyenes: "المستقيم الأخير",
         sfGrass: "عشب",
-        sfSand: "رمل",
+        sfSand: "رمل", sfEarth: "تراب",
         sfCinder: "خبث",
         sfGravel: "حصى",
         sfPozzolana: "البوزولانا",
@@ -888,15 +888,6 @@ function slugJavaslat(trackDatabase) {
             eredmeny[iso].push({
                 name: p.name,
                 city: p.city ?? null,
-        helyiIdo: "الوقت المحلي",
-        surface: "أرضية المضمار",
-        celegyenes: "المستقيم الأخير",
-        sfGrass: "عشب",
-        sfSand: "رمل",
-        sfCinder: "خبث",
-        sfGravel: "حصى",
-        sfPozzolana: "البوزولانا",
-        idojarasForras: "الطقس: MET Norway",
                 region: p.region ?? null,
                 slug: javasolt,
                 mar_veglegesitve: Boolean(p.slug)
@@ -1509,7 +1500,9 @@ function palyaOldal({ nyelv, palya, iso, orszag, countryMeta, figyelmeztetesek, 
     const TALAJ = {
         'fű': 'sfGrass', 'homok': 'sfSand', 'salak': 'sfCinder',
         'zúzalék': 'sfGravel', 'kőzúzalék': 'sfGravel',
-        'puccolane': 'sfPozzolana', 'puccolan': 'sfPozzolana'
+        'puccolane': 'sfPozzolana', 'puccolan': 'sfPozzolana',
+        // Földpálya: az orosz „грунтовая” és „земляная” borítás.
+        'föld': 'sfEarth'
     };
     const talajKulcs = palya.surface ? TALAJ[String(palya.surface).toLowerCase()] : null;
     const talaj = talajKulcs ? sz(nyelv, talajKulcs) : (palya.surface || null);
@@ -1523,8 +1516,18 @@ function palyaOldal({ nyelv, palya, iso, orszag, countryMeta, figyelmeztetesek, 
 
     if (BOVITETT.includes(iso)) {
         if (palya.finalStraight) mezok.push([sz(nyelv, 'celegyenes'), palya.finalStraight + ' m']);
-        if (talaj) mezok.push([sz(nyelv, 'surface'), talaj]);
     }
+    /* A TALAJ MINDENHOL MEGJELENIK, AHOL VAN ADAT (2026-12-06).
+       Korábban ez a sor a BOVITETT listához volt kötve, vagyis csak
+       Franciaországnál, Ausztráliánál és Olaszországnál látszott – a
+       térképes adatlap viszont minden országnál kiírja, ahol van
+       talajérték. A két nézet így ugyanarról a pályáról mást mutatott.
+       A feltétel a BOVITETT lista helyett most maga az adat megléte,
+       ahogy a nagyversenyeknél és a célegyenesnél is: ahol nincs adat,
+       a sor egyszerűen elmarad. Ez hozta elő a bajt: a barnauli
+       kőzúzalék és a nyizsnyij-novgorodi föld bekerült az adatbázisba,
+       de a statikus oldalakon láthatatlan maradt. */
+    if (talaj) mezok.push([sz(nyelv, 'surface'), talaj]);
 
     mezok.push([sz(nyelv, 'direction'), irany]);
     /* NAGYVERSENYEK – tulajdonnevek, fordítás nélkül; a sor csak

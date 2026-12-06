@@ -1797,10 +1797,10 @@
   ],
   "ITA": [
     {
-      "name": "Ippodromo Mori",
-      "city": "Mori (Trentino)",
-      "region": null,
-      "slug": "ippodromo-mori",
+      "name": "Ippodromo di Tor di Valle",
+      "city": "Roma",
+      "region": "Lazio",
+      "slug": "ippodromo-di-tor-di-valle",
       "mar_veglegesitve": true
     },
     {
@@ -1979,21 +1979,14 @@
       "mar_veglegesitve": true
     },
     {
-      "name": "Ippodromo di Tor di Valle",
-      "city": "Roma",
-      "region": "Lazio",
-      "slug": "ippodromo-di-tor-di-valle",
+      "name": "Ippodromo del Candiano",
+      "city": "Ravenna",
+      "region": null,
+      "slug": "ippodromo-del-candiano",
       "mar_veglegesitve": true
     }
   ],
   "FIN": [
-    {
-      "name": "Metsämäki racetrack",
-      "city": "Turku",
-      "region": null,
-      "slug": "metsamaki-racetrack",
-      "mar_veglegesitve": true
-    },
     {
       "name": "Haapajärven ravirata",
       "city": "Haapajärvi",
@@ -2245,6 +2238,62 @@
       "region": null,
       "slug": "ylivieskan-ravirata-keskinen",
       "mar_veglegesitve": true
+    },
+    {
+      "name": "Varnes-Hippos",
+      "city": "Hankasalmi",
+      "region": null,
+      "slug": "varnes-hippos",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Kilpakorven ravirata",
+      "city": "Jämsä",
+      "region": null,
+      "slug": "kilpakorven-ravirata",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hiekkasärkkien ravirata",
+      "city": "Kalajoki",
+      "region": null,
+      "slug": "hiekkasarkkien-ravirata",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Kauhavan ravirata",
+      "city": "Kauhava",
+      "region": null,
+      "slug": "kauhavan-ravirata",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Kemijärven ravirata",
+      "city": "Kemijärvi",
+      "region": null,
+      "slug": "kemijarven-ravirata",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Huhdannevan ravirata",
+      "city": "Lapua",
+      "region": null,
+      "slug": "huhdannevan-ravirata",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hiekan Hippos",
+      "city": "Pihtipudas",
+      "region": null,
+      "slug": "hiekan-hippos",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hannolanpellon ravirata",
+      "city": "Savonlinna",
+      "region": null,
+      "slug": "hannolanpellon-ravirata",
+      "mar_veglegesitve": true
     }
   ],
   "NOR": [
@@ -2324,6 +2373,13 @@
       "region": null,
       "slug": "drammen-travbane",
       "mar_veglegesitve": true
+    },
+    {
+      "name": "Varig Orkla Arena",
+      "city": "Fannrem (Orkland)",
+      "region": null,
+      "slug": "varig-orkla-arena",
+      "mar_veglegesitve": true
     }
   ],
   "POL": [
@@ -2383,24 +2439,24 @@
   ],
   "HUN": [
     {
-      "name": "Kincsem Park",
+      "name": "Erzsébet királyné úti ügetőpálya",
       "city": "Budapest",
       "region": null,
-      "slug": "kincsem-park",
+      "slug": "erzsebet-kiralyne-uti-ugetopalya",
       "mar_veglegesitve": true
     },
     {
-      "name": "Kerepesi úti ügetőpálya (Tattersall)",
+      "name": "Kerepesi úti ügetőpálya",
       "city": "Budapest",
       "region": null,
       "slug": "kerepesi-uti-ugetopalya",
       "mar_veglegesitve": true
     },
     {
-      "name": "Erzsébet királyné úti ügetőpálya",
+      "name": "Kincsem Park",
       "city": "Budapest",
       "region": null,
-      "slug": "erzsebet-kiralyne-uti-ugetopalya",
+      "slug": "kincsem-park",
       "mar_veglegesitve": true
     }
   ],
@@ -2410,6 +2466,13 @@
       "city": "Tallinn",
       "region": null,
       "slug": "tallinna-hipodroom",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Tuula Hipodroom",
+      "city": "Tuula küla (Saue vald)",
+      "region": null,
+      "slug": "tuula-hipodroom",
       "mar_veglegesitve": true
     }
   ],
@@ -2775,7 +2838,7 @@
     },
     {
       "name": "Century Mile Racetrack and Casino",
-      "city": "Edmonton International Airport, AB",
+      "city": "Edmonton, AB",
       "region": "AB",
       "slug": "century-mile-racetrack-and-casino",
       "mar_veglegesitve": true
@@ -2877,9 +2940,44 @@
       "region": "NL",
       "slug": "st-john-s-racing-entertainment-centre",
       "mar_veglegesitve": true
+    },
+    {
+      "name": "Greenwood Raceway",
+      "city": "Toronto, ON",
+      "region": "ON",
+      "slug": "greenwood-raceway",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Thorncliffe Park Raceway",
+      "city": "Toronto, ON",
+      "region": "ON",
+      "slug": "thorncliffe-park-raceway",
+      "mar_veglegesitve": true
     }
   ],
   "AUS": [
+    {
+      "name": "Harold Park Paceway",
+      "city": "Forest Lodge (Sydney), NSW",
+      "region": "NSW",
+      "slug": "harold-park-paceway",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Moonee Valley Racecourse (ügetőpálya)",
+      "city": "Moonee Ponds (Melbourne), VIC",
+      "region": "VIC",
+      "slug": "moonee-valley-racecourse-ugeto",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Gold Coast Parklands",
+      "city": "Southport (Gold Coast), QLD",
+      "region": "QLD",
+      "slug": "gold-coast-parklands",
+      "mar_veglegesitve": true
+    },
     {
       "name": "Melton Entertainment Park (Tabcorp Park)",
       "city": "Melton, VIC",
@@ -3175,24 +3273,465 @@
       "mar_veglegesitve": true
     },
     {
-      "name": "Harold Park Paceway",
-      "city": "Forest Lodge (Sydney), NSW",
+      "name": "Albany",
+      "city": "Albany, WA",
+      "region": "WA",
+      "slug": "albany",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Albury",
+      "city": "Albury, NSW",
       "region": "NSW",
-      "slug": "harold-park-paceway",
+      "slug": "albury",
       "mar_veglegesitve": true
     },
     {
-      "name": "Moonee Valley Racecourse (ügetőpálya)",
-      "city": "Moonee Ponds (Melbourne), VIC",
+      "name": "Ararat",
+      "city": "Ararat, VIC",
       "region": "VIC",
-      "slug": "moonee-valley-racecourse-ugeto",
+      "slug": "ararat",
       "mar_veglegesitve": true
     },
     {
-      "name": "Gold Coast Parklands",
-      "city": "Southport (Gold Coast), QLD",
+      "name": "Armidale",
+      "city": "Armidale, NSW",
+      "region": "NSW",
+      "slug": "armidale",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Busselton",
+      "city": "Busselton, WA",
+      "region": "WA",
+      "slug": "busselton",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Devonport",
+      "city": "Devonport, TAS",
+      "region": "TAS",
+      "slug": "devonport",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Echuca",
+      "city": "Echuca, VIC",
+      "region": "VIC",
+      "slug": "echuca",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Elmore",
+      "city": "Elmore, VIC",
+      "region": "VIC",
+      "slug": "elmore",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Eugowra",
+      "city": "Eugowra, NSW",
+      "region": "NSW",
+      "slug": "eugowra",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Forbes",
+      "city": "Forbes, NSW",
+      "region": "NSW",
+      "slug": "forbes",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Geelong",
+      "city": "Geelong, VIC",
+      "region": "VIC",
+      "slug": "geelong",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Goulburn",
+      "city": "Goulburn, NSW",
+      "region": "NSW",
+      "slug": "goulburn",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Griffith",
+      "city": "Griffith, NSW",
+      "region": "NSW",
+      "slug": "griffith",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Gunbower",
+      "city": "Gunbower, VIC",
+      "region": "VIC",
+      "slug": "gunbower",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hamilton",
+      "city": "Hamilton, VIC",
+      "region": "VIC",
+      "slug": "hamilton",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Horsham",
+      "city": "Horsham, VIC",
+      "region": "VIC",
+      "slug": "horsham",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Junee",
+      "city": "Junee, NSW",
+      "region": "NSW",
+      "slug": "junee",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Kilmore",
+      "city": "Kilmore, VIC",
+      "region": "VIC",
+      "slug": "kilmore",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "King Island",
+      "city": "King Island, TAS",
+      "region": "TAS",
+      "slug": "king-island",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Kyabram",
+      "city": "Kyabram, VIC",
+      "region": "VIC",
+      "slug": "kyabram",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Leeton",
+      "city": "Leeton, NSW",
+      "region": "NSW",
+      "slug": "leeton",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Maitland",
+      "city": "Maitland, NSW",
+      "region": "NSW",
+      "slug": "maitland",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Marburg",
+      "city": "Marburg, QLD",
       "region": "QLD",
-      "slug": "gold-coast-parklands",
+      "slug": "marburg",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Maryborough",
+      "city": "Maryborough, VIC",
+      "region": "VIC",
+      "slug": "maryborough",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Mildura",
+      "city": "Mildura, VIC",
+      "region": "VIC",
+      "slug": "mildura",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Mount Gambier",
+      "city": "Mount Gambier, SA",
+      "region": "SA",
+      "slug": "mount-gambier",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Nanango",
+      "city": "Nanango, QLD",
+      "region": "QLD",
+      "slug": "nanango",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Narrabri",
+      "city": "Narrabri, NSW",
+      "region": "NSW",
+      "slug": "narrabri",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Narrogin",
+      "city": "Narrogin, WA",
+      "region": "WA",
+      "slug": "narrogin",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Ouyen",
+      "city": "Ouyen, VIC",
+      "region": "VIC",
+      "slug": "ouyen",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Parkes",
+      "city": "Parkes, NSW",
+      "region": "NSW",
+      "slug": "parkes",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Penrith",
+      "city": "Penrith, NSW",
+      "region": "NSW",
+      "slug": "penrith",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Riverina Paceway",
+      "city": "Wagga Wagga, NSW",
+      "region": "NSW",
+      "slug": "riverina-paceway",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Robinvale",
+      "city": "Robinvale, VIC",
+      "region": "VIC",
+      "slug": "robinvale",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Rockhampton",
+      "city": "Rockhampton, QLD",
+      "region": "QLD",
+      "slug": "rockhampton",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Rocklea",
+      "city": "Rocklea, QLD",
+      "region": "QLD",
+      "slug": "rocklea",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Scottsdale",
+      "city": "Scottsdale, TAS",
+      "region": "TAS",
+      "slug": "scottsdale",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Sebastian",
+      "city": "Sebastian, VIC",
+      "region": "VIC",
+      "slug": "sebastian",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "St Arnaud",
+      "city": "St Arnaud, VIC",
+      "region": "VIC",
+      "slug": "st-arnaud",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Stawell",
+      "city": "Stawell, VIC",
+      "region": "VIC",
+      "slug": "stawell",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "St Marys",
+      "city": "St Marys, TAS",
+      "region": "TAS",
+      "slug": "st-marys",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Strathalbyn",
+      "city": "Strathalbyn, SA",
+      "region": "SA",
+      "slug": "strathalbyn",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Swan Hill",
+      "city": "Swan Hill, VIC",
+      "region": "VIC",
+      "slug": "swan-hill",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Tamworth",
+      "city": "Tamworth, NSW",
+      "region": "NSW",
+      "slug": "tamworth",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Taree",
+      "city": "Taree, NSW",
+      "region": "NSW",
+      "slug": "taree",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Temora",
+      "city": "Temora, NSW",
+      "region": "NSW",
+      "slug": "temora",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Terang",
+      "city": "Terang, VIC",
+      "region": "VIC",
+      "slug": "terang",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Toowoomba",
+      "city": "Toowoomba, QLD",
+      "region": "QLD",
+      "slug": "toowoomba",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Toowoomba Showgrounds",
+      "city": "Toowoomba, QLD",
+      "region": "QLD",
+      "slug": "toowoomba-showgrounds",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Townsville",
+      "city": "Townsville, QLD",
+      "region": "QLD",
+      "slug": "townsville",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Trayning",
+      "city": "Trayning, WA",
+      "region": "WA",
+      "slug": "trayning",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Victor Harbor",
+      "city": "Victor Harbor, SA",
+      "region": "SA",
+      "slug": "victor-harbor",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Wagin",
+      "city": "Wagin, WA",
+      "region": "WA",
+      "slug": "wagin",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Wangaratta",
+      "city": "Wangaratta, VIC",
+      "region": "VIC",
+      "slug": "wangaratta",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Wanneroo",
+      "city": "Wanneroo, WA",
+      "region": "WA",
+      "slug": "wanneroo",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Warragul",
+      "city": "Warragul, VIC",
+      "region": "VIC",
+      "slug": "warragul",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Warrnambool",
+      "city": "Warrnambool, VIC",
+      "region": "VIC",
+      "slug": "warrnambool",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Warwick",
+      "city": "Warwick, QLD",
+      "region": "QLD",
+      "slug": "warwick",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Wedderburn",
+      "city": "Wedderburn, VIC",
+      "region": "VIC",
+      "slug": "wedderburn",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "West Wyalong",
+      "city": "West Wyalong, NSW",
+      "region": "NSW",
+      "slug": "west-wyalong",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Whyalla",
+      "city": "Whyalla, SA",
+      "region": "SA",
+      "slug": "whyalla",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Williams",
+      "city": "Williams, WA",
+      "region": "WA",
+      "slug": "williams",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Yarrambat",
+      "city": "Yarrambat, VIC",
+      "region": "VIC",
+      "slug": "yarrambat",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Yarra Valley (Yarra Glen)",
+      "city": "Yarra Glen, VIC",
+      "region": "VIC",
+      "slug": "yarra-valley-yarra-glen",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "York",
+      "city": "York, WA",
+      "region": "WA",
+      "slug": "york",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Young",
+      "city": "Young, NSW",
+      "region": "NSW",
+      "slug": "young",
       "mar_veglegesitve": true
     }
   ],
@@ -3375,6 +3914,55 @@
       "region": null,
       "slug": "trabrennbahn-straubing",
       "mar_veglegesitve": true
+    },
+    {
+      "name": "Trabrennbahn Dieburg",
+      "city": "Dieburg",
+      "region": null,
+      "slug": "trabrennbahn-dieburg",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Rennbahn im Drensteinfurter Erlfeld",
+      "city": "Drensteinfurt",
+      "region": null,
+      "slug": "rennbahn-im-drensteinfurter-erlfeld",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Trabrennbahn Bedburg-Hau",
+      "city": "Bedburg-Hau",
+      "region": null,
+      "slug": "trabrennbahn-bedburg-hau",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Jaderennbahn Hooksiel",
+      "city": "Hooksiel (Wangerland)",
+      "region": null,
+      "slug": "jaderennbahn-hooksiel",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Trabrennbahn Hopfenmeile",
+      "city": "Pfaffenhofen an der Ilm",
+      "region": null,
+      "slug": "trabrennbahn-hopfenmeile",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Trabrennbahn Dinslaken",
+      "city": "Dinslaken",
+      "region": null,
+      "slug": "trabrennbahn-dinslaken",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Rennbahn Saarbrücken-Güdingen",
+      "city": "Saarbrücken-Güdingen",
+      "region": null,
+      "slug": "rennbahn-saarbruecken-guedingen",
+      "mar_veglegesitve": true
     }
   ],
   "AUT": [
@@ -3390,6 +3978,48 @@
       "city": "Wels",
       "region": null,
       "slug": "welser-trabrennbahn",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Trabrennbahn Baden",
+      "city": "Baden bei Wien",
+      "region": null,
+      "slug": "trabrennbahn-baden",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Magna Racino Ebreichsdorf",
+      "city": "Ebreichsdorf",
+      "region": null,
+      "slug": "magna-racino-ebreichsdorf",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Trabrennbahn Edelhof",
+      "city": "Edelhof (Zwettl)",
+      "region": null,
+      "slug": "trabrennbahn-edelhof",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Trabrennbahn Lafferhof",
+      "city": "St. Johann in Tirol",
+      "region": null,
+      "slug": "trabrennbahn-lafferhof",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Trabrennbahn Altheim",
+      "city": "Altheim (Oberösterreich)",
+      "region": null,
+      "slug": "trabrennbahn-altheim",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Trabrennbahn Gröbming",
+      "city": "Gröbming (Steiermark)",
+      "region": null,
+      "slug": "trabrennbahn-grobming",
       "mar_veglegesitve": true
     }
   ],
@@ -3407,16 +4037,44 @@
       "region": null,
       "slug": "alkmaar-zeturf-arena",
       "mar_veglegesitve": true
+    },
+    {
+      "name": "Draf- en Renbaan Duindigt",
+      "city": "Wassenaar (Dél-Holland)",
+      "region": null,
+      "slug": "draf-en-renbaan-duindigt",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Draf- en Renbaan Emmeloord",
+      "city": "Emmeloord (Noordoostpolder, Flevoland)",
+      "region": null,
+      "slug": "draf-en-renbaan-emmeloord",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Drafbaan Joure",
+      "city": "Joure (Frízföld)",
+      "region": null,
+      "slug": "drafbaan-joure",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Grasbaan Eenrum",
+      "city": "Eenrum (Groningen)",
+      "region": null,
+      "slug": "grasbaan-eenrum",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Grasbaan Aduard",
+      "city": "Aduard (Groningen)",
+      "region": null,
+      "slug": "grasbaan-aduard",
+      "mar_veglegesitve": true
     }
   ],
   "ESP": [
-    {
-      "name": "Gran Hipódromo de Andalucía",
-      "city": "Dos Hermanas (Sevilla)",
-      "region": null,
-      "slug": "gran-hipodromo-de-andalucia",
-      "mar_veglegesitve": true
-    },
     {
       "name": "Hipódromo Son Pardo",
       "city": "Palma de Mallorca",
@@ -3443,6 +4101,20 @@
       "city": "Ciutadella (Menorca)",
       "region": null,
       "slug": "hipodrom-torre-del-ram",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipòdrom de Sant Rafel",
+      "city": "Sant Antoni de Portmany (Ibiza)",
+      "region": null,
+      "slug": "hipodrom-de-sant-rafel",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipódromo de Antela",
+      "city": "Sandiás (Ourense, Galicia)",
+      "region": null,
+      "slug": "hipodromo-de-antela",
       "mar_veglegesitve": true
     }
   ],
@@ -3473,6 +4145,13 @@
       "city": "Tongeren",
       "region": null,
       "slug": "hippodroom-tongeren-jeker",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Wellington Renbaan Oostende",
+      "city": "Oostende",
+      "region": null,
+      "slug": "wellington-renbaan-oostende",
       "mar_veglegesitve": true
     }
   ],
@@ -3527,13 +4206,6 @@
       "mar_veglegesitve": true
     },
     {
-      "name": "Tregaron",
-      "city": "Tregaron",
-      "region": null,
-      "slug": "tregaron",
-      "mar_veglegesitve": true
-    },
-    {
       "name": "Almeley",
       "city": "Almeley",
       "region": null,
@@ -3562,31 +4234,10 @@
       "mar_veglegesitve": true
     },
     {
-      "name": "Talgarreg",
-      "city": "Talgarreg",
-      "region": null,
-      "slug": "talgarreg",
-      "mar_veglegesitve": true
-    },
-    {
       "name": "Kilnsey",
       "city": "Kilnsey",
       "region": null,
       "slug": "kilnsey",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Hellifield",
-      "city": "Hellifield",
-      "region": null,
-      "slug": "hellifield",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Longnor",
-      "city": "Longnor (Staffordshire)",
-      "region": null,
-      "slug": "longnor",
       "mar_veglegesitve": true
     },
     {
@@ -3597,38 +4248,10 @@
       "mar_veglegesitve": true
     },
     {
-      "name": "Cilmery",
-      "city": "Cilmery (Builth Wells)",
-      "region": null,
-      "slug": "cilmery",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Eardisley",
-      "city": "Eardisley",
-      "region": null,
-      "slug": "eardisley",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Pikehall",
-      "city": "Pikehall",
-      "region": null,
-      "slug": "pikehall",
-      "mar_veglegesitve": true
-    },
-    {
       "name": "Musselburgh Racecourse",
       "city": "Musselburgh, Skócia",
       "region": null,
       "slug": "musselburgh-racecourse",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Wolverhampton Racecourse",
-      "city": "Wolverhampton",
-      "region": null,
-      "slug": "wolverhampton-racecourse",
       "mar_veglegesitve": true
     },
     {
@@ -3639,80 +4262,10 @@
       "mar_veglegesitve": true
     },
     {
-      "name": "Aberystwyth",
-      "city": "Aberystwyth",
-      "region": null,
-      "slug": "aberystwyth",
-      "mar_veglegesitve": true
-    },
-    {
       "name": "Beulah Show",
       "city": "Beulah (Powys)",
       "region": null,
       "slug": "beulah-show",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Bwlch Y Groes",
-      "city": "Bwlch-y-Groes (Pembrokeshire)",
-      "region": null,
-      "slug": "bwlch-y-groes",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Caersws",
-      "city": "Caersws (Powys)",
-      "region": null,
-      "slug": "caersws",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Cothi Bridge",
-      "city": "Cothi Bridge (Carmarthenshire)",
-      "region": null,
-      "slug": "cothi-bridge",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Evenjobb",
-      "city": "Evenjobb (Powys)",
-      "region": null,
-      "slug": "evenjobb",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Hundred House Show",
-      "city": "Hundred House (Builth Wells)",
-      "region": null,
-      "slug": "hundred-house-show",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Llandewi Brefi",
-      "city": "Llanddewi Brefi (Ceredigion)",
-      "region": null,
-      "slug": "llandewi-brefi",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Llandyfaelog",
-      "city": "Llandyfaelog (Carmarthenshire)",
-      "region": null,
-      "slug": "llandyfaelog",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Llanigon Show",
-      "city": "Llanigon (Hay-on-Wye)",
-      "region": null,
-      "slug": "llanigon-show",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Ludlow",
-      "city": "Ludlow (Shropshire)",
-      "region": null,
-      "slug": "ludlow",
       "mar_veglegesitve": true
     },
     {
@@ -3730,59 +4283,10 @@
       "mar_veglegesitve": true
     },
     {
-      "name": "Sennybridge",
-      "city": "Sennybridge (Powys)",
-      "region": null,
-      "slug": "sennybridge",
-      "mar_veglegesitve": true
-    },
-    {
       "name": "Synod Inn",
       "city": "Synod Inn (Ceredigion)",
       "region": null,
       "slug": "synod-inn",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Knighton",
-      "city": "Knighton (Powys)",
-      "region": null,
-      "slug": "knighton",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Talsarn",
-      "city": "Talsarn (Ceredigion)",
-      "region": null,
-      "slug": "talsarn",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Royal Welsh Show",
-      "city": "Llanelwedd (Builth Wells)",
-      "region": null,
-      "slug": "royal-welsh-show",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "New Radnor",
-      "city": "New Radnor (Powys)",
-      "region": null,
-      "slug": "new-radnor",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Kinnerton",
-      "city": "Kinnerton (Powys)",
-      "region": null,
-      "slug": "kinnerton",
-      "mar_veglegesitve": true
-    },
-    {
-      "name": "Llangunllo",
-      "city": "Llangunllo (Powys)",
-      "region": null,
-      "slug": "llangunllo",
       "mar_veglegesitve": true
     }
   ],
@@ -3800,6 +4304,13 @@
       "region": null,
       "slug": "annaghmore-raceway",
       "mar_veglegesitve": true
+    },
+    {
+      "name": "Lyre Raceway",
+      "city": "Knockskagh, Lyre (West Cork)",
+      "region": null,
+      "slug": "lyre-raceway",
+      "mar_veglegesitve": true
     }
   ],
   "LTU": [
@@ -3808,6 +4319,50 @@
       "city": "Bukta, Lazdijai",
       "region": null,
       "slug": "lazdijai-hippodrome-bukta",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Širvintų hipodromas",
+      "city": "Kalnalaukis (Širvintos)",
+      "region": null,
+      "slug": "sirvintu-hipodromas",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Dusetų hipodromas",
+      "city": "Dusetos (Zarasai rajon)",
+      "region": null,
+      "slug": "dusetu-hipodromas",
+      "mar_veglegesitve": true
+    }
+  ],
+  "LVA": [
+    {
+      "name": "Pušmucovas skrejceļš",
+      "city": "Pušmucova (Ludzas novads)",
+      "region": null,
+      "slug": "pusmucovas-skrejcels",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Robežnieku skrejceļš",
+      "city": "Robežnieki (Krāslavas novads)",
+      "region": null,
+      "slug": "robeznieku-skrejcels",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Beķeru skrejceļš",
+      "city": "Velēna (Lizuma pagasts, Gulbenes novads)",
+      "region": null,
+      "slug": "bekeru-skrejcels",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Dubļovas skrejceļš",
+      "city": "Dubļova (Baltinavas pagasts, Balvu novads)",
+      "region": null,
+      "slug": "dublovas-skrejcels",
       "mar_veglegesitve": true
     }
   ],
@@ -3856,6 +4411,125 @@
       "city": "Szabadka (Subotica)",
       "region": null,
       "slug": "hipodrom-subotica",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom Sombor",
+      "city": "Zombor (Sombor)",
+      "region": null,
+      "slug": "hipodrom-sombor",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Gradski hipodrom Požarevac",
+      "city": "Požarevac",
+      "region": null,
+      "slug": "gradski-hipodrom-pozarevac",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom KK „Halas Jožef”",
+      "city": "Ada",
+      "region": null,
+      "slug": "hipodrom-kk-halas-jozef",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom Srbobran",
+      "city": "Szenttamás (Srbobran)",
+      "region": null,
+      "slug": "hipodrom-srbobran",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom Pančevo",
+      "city": "Pancsova (Pančevo)",
+      "region": null,
+      "slug": "hipodrom-pancevo",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom Omoljica",
+      "city": "Omoljica",
+      "region": null,
+      "slug": "hipodrom-omoljica",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom „Smajac”",
+      "city": "Selevac",
+      "region": null,
+      "slug": "hipodrom-smajac",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom KK „Despotovo”",
+      "city": "Despotovo",
+      "region": null,
+      "slug": "hipodrom-kk-despotovo",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom Leskovac",
+      "city": "Leskovac",
+      "region": null,
+      "slug": "hipodrom-leskovac",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom Lozovik",
+      "city": "Lozovik",
+      "region": null,
+      "slug": "hipodrom-lozovik",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom Ruski Krstur",
+      "city": "Ruski Krstur",
+      "region": null,
+      "slug": "hipodrom-ruski-krstur",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom Bečej",
+      "city": "Óbecse (Bečej)",
+      "region": null,
+      "slug": "hipodrom-becej",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom Dolovo",
+      "city": "Dolovo",
+      "region": null,
+      "slug": "hipodrom-dolovo",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom Čantavir",
+      "city": "Csantavér (Čantavir)",
+      "region": null,
+      "slug": "hipodrom-cantavir",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom Orom",
+      "city": "Orom",
+      "region": null,
+      "slug": "hipodrom-orom",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom Zobnatica",
+      "city": "Zobnatica",
+      "region": null,
+      "slug": "hipodrom-zobnatica",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipodrom Žabalj",
+      "city": "Zsablya (Žabalj)",
+      "region": null,
+      "slug": "hipodrom-zabalj",
       "mar_veglegesitve": true
     }
   ],
@@ -3952,6 +4626,34 @@
       "region": null,
       "slug": "pferderennbahn-frauenfeld",
       "mar_veglegesitve": true
+    },
+    {
+      "name": "White Turf St. Moritz",
+      "city": "St. Moritz (Graubünden)",
+      "region": null,
+      "slug": "white-turf-st-moritz",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Pferderennbahn Rossriet Maienfeld",
+      "city": "Maienfeld (Graubünden)",
+      "region": null,
+      "slug": "pferderennbahn-rossriet-maienfeld",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Pferderennbahn Barmatt Fehraltorf",
+      "city": "Fehraltorf (Zürich)",
+      "region": null,
+      "slug": "pferderennbahn-barmatt-fehraltorf",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Pferderennbahn Arosa Obersee",
+      "city": "Arosa (Graubünden)",
+      "region": null,
+      "slug": "pferderennbahn-arosa-obersee",
+      "mar_veglegesitve": true
     }
   ],
   "UKR": [
@@ -3977,35 +4679,117 @@
       "region": null,
       "slug": "omskij-ippodrom",
       "mar_veglegesitve": true
-    }
-  ],
-  "LVA": [
+    },
     {
-      "name": "Pušmucovas skrejceļš",
-      "city": "Pušmucova (Ludzas novads)",
+      "name": "Раменский ипподром",
+      "city": "Ramenszkoje (Moszkvai terület)",
       "region": null,
-      "slug": "pusmucovas-skrejcels",
+      "slug": "ramenskij-ippodrom",
       "mar_veglegesitve": true
     },
     {
-      "name": "Robežnieku skrejceļš",
-      "city": "Robežnieki (Krāslavas novads)",
+      "name": "Барнаульский ипподром",
+      "city": "Barnaul",
       "region": null,
-      "slug": "robeznieku-skrejcels",
+      "slug": "barnaulskiy-ippodrom",
       "mar_veglegesitve": true
     },
     {
-      "name": "Beķeru skrejceļš",
-      "city": "Velēna (Lizuma pagasts, Gulbenes novads)",
+      "name": "Благовещенский ипподром",
+      "city": "Blagovescsenszk (Amuri terület)",
       "region": null,
-      "slug": "bekeru-skrejcels",
+      "slug": "blagoveshchenskiy-ippodrom",
       "mar_veglegesitve": true
     },
     {
-      "name": "Dubļovas skrejceļš",
-      "city": "Dubļova (Baltinavas pagasts, Balvu novads)",
+      "name": "Нижегородский ипподром",
+      "city": "Nyizsnyij Novgorod",
       "region": null,
-      "slug": "dublovas-skrejcels",
+      "slug": "nizhegorodskiy-ippodrom",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Новосибирский ипподром",
+      "city": "Novoszibirszk",
+      "region": null,
+      "slug": "novosibirskiy-ippodrom",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Нальчикский ипподром",
+      "city": "Nalcsik (Kabard- és Balkárföld)",
+      "region": null,
+      "slug": "nalchikskiy-ippodrom",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Курский ипподром",
+      "city": "Kurszk",
+      "region": null,
+      "slug": "kurskiy-ippodrom",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Красноярский ипподром",
+      "city": "Krasznojarszk",
+      "region": null,
+      "slug": "krasnoyarskiy-ippodrom",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Курганский ипподром",
+      "city": "Kurgan",
+      "region": null,
+      "slug": "kurganskiy-ippodrom",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Сальский ипподром",
+      "city": "Szalszk (Rosztovi terület)",
+      "region": null,
+      "slug": "salskiy-ippodrom",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Саратовский ипподром",
+      "city": "Szaratov",
+      "region": null,
+      "slug": "saratovskiy-ippodrom",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Тамбовский ипподром",
+      "city": "Tambov",
+      "region": null,
+      "slug": "tambovskiy-ippodrom",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Тюменский ипподром",
+      "city": "Tyumeny",
+      "region": null,
+      "slug": "tyumenskiy-ippodrom",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Ульяновский ипподром",
+      "city": "Uljanovszk",
+      "region": null,
+      "slug": "ulyanovskiy-ippodrom",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Элистинский ипподром",
+      "city": "Elista (Kalmükföld)",
+      "region": null,
+      "slug": "elistinskiy-ippodrom",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Ростовский ипподром",
+      "city": "Rosztov-na-Donu",
+      "region": null,
+      "slug": "rostovskiy-ippodrom",
       "mar_veglegesitve": true
     }
   ],
@@ -4085,6 +4869,43 @@
       "city": "Cintra (Córdoba)",
       "region": "Córdoba",
       "slug": "hipodromo-de-cintra",
+      "mar_veglegesitve": true
+    }
+  ],
+  "PRT": [
+    {
+      "name": "Hipódromo de Ponte de Lima",
+      "city": "Calvelo (Ponte de Lima)",
+      "region": null,
+      "slug": "hipodromo-de-ponte-de-lima",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipódromo do Carvalho",
+      "city": "Carvalho (Celorico de Basto)",
+      "region": null,
+      "slug": "hipodromo-do-carvalho",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipódromo Municipal da Maia",
+      "city": "Silva Escura (Maia)",
+      "region": null,
+      "slug": "hipodromo-municipal-da-maia",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipódromo de Ponte da Barca",
+      "city": "Vila Nova de Muía (Ponte da Barca)",
+      "region": null,
+      "slug": "hipodromo-de-ponte-da-barca",
+      "mar_veglegesitve": true
+    },
+    {
+      "name": "Hipódromo Municipal de Santo Tirso",
+      "city": "Santo Tirso",
+      "region": null,
+      "slug": "hipodromo-municipal-de-santo-tirso",
       "mar_veglegesitve": true
     }
   ]
