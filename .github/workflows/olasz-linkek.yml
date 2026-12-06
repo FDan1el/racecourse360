@@ -3,12 +3,15 @@ name: Olasz linkek ellenőrzése
 # Egyszeri diagnosztika. A sandboxból a curl nem jut ki az internetre
 # (allowlist proxy), ezért a linkellenőrzés itt fut le.
 #
-# Két dolgot derít ki:
-#   1. Élnek-e azok az URL-ek, amelyek MOST benne vannak az adatbázisban.
-#   2. Létezik-e az a saját honlap, amit a pályák nevéből valószínűsítünk.
-#      A talált domain MÉG NEM BIZONYÍTÉK: a tartalmát külön meg kell nézni,
-#      mert a lejárt .it domainek nagy részét parkoló- és szerencsejáték-
-#      oldalak viszik tovább ugyanazon a néven.
+# MÁSODIK KÖR. Az első kör hat új domaint talált 200-zal, de egy 200-as
+# válasz önmagában semmit nem bizonyít: a lejárt .it domainek nagy részét
+# parkoló- és szerencsejátékoldalak viszik tovább ugyanazon a néven, és az
+# ippodromocapannelle.it épp ÜRES címmel felelt. Ezért itt már a törzs
+# első mondatait is kiírjuk, hogy a tartalom alapján lehessen dönteni.
+#
+# Az első kör két halott linket igazolt, amelyek MOST az adatbázisban
+# vannak: new.trottoweb.com (13 rekord + a countryMeta) és
+# nordestippodromi.com (3 rekord). Itt a pótlásukat is keressük.
 
 on:
   workflow_dispatch:
@@ -22,65 +25,47 @@ jobs:
       - name: Linkek tesztelése
         run: |
           cat > /tmp/urlek.txt <<'EOF'
-          # --- jelenleg az adatbázisban ---
-          https://new.trottoweb.com/
-          https://www.trottoweb.com/
-          https://trottoweb.it/
-          https://www.ippodromoagnano.it/
-          https://www.ippodromisnai.it/
-          https://www.hippogroupcesenate.it/
-          https://www.hippogroup.it/
-          http://www.ippodromovinovo.it/
-          http://www.sanpaolo.ippodromo.it/
-          https://ippodromopaolosesto.com/
-          http://www.ippodromodeipini.it/
-          https://www.nordestippodromi.com/
-          https://www.visarno.it/
-          https://www.politicheagricole.it/
-          # --- a tulajdonos által megadott ---
-          https://www.ippodromovalentinia.it/
-          http://www.ippodromovalentinia.it/
-          https://ippodromovalentinia.it/
-          # --- feltételezett saját honlapok (BIZONYÍTANDÓ) ---
-          https://www.capannelleippodromo.it/
+          # --- az első körben 200-at adtak: a TARTALMUK a kérdés ---
           https://www.ippodromocapannelle.it/
-          https://www.arcoveggio.it/
-          https://www.ippodromoarcoveggio.it/
-          https://www.ippodromodelmediterraneo.it/
-          https://www.ippodromodeisauri.it/
-          https://www.ippodromodelsavio.it/
-          https://www.ippodromodellafavorita.it/
-          https://www.ippodromofavorita.it/
           https://www.ippodromoghirlandina.it/
-          https://www.ippodromodellaghirlandina.it/
           https://www.ippodromoeuroitalia.it/
-          https://www.euroitaliacasarano.it/
-          https://www.ippodromosesana.it/
-          https://www.ippodromosantartemio.it/
           https://www.ippodromodelgarigliano.it/
-          https://www.ippodromodeifiori.it/
           https://www.padovanelle.it/
-          https://www.ippodromopadovanelle.it/
-          https://www.ippodromomontebello.it/
           https://www.ippodromocirigliano.it/
-          https://www.ippodromosanmarone.it/
-          https://www.ippodromocesarefiaschi.it/
-          https://www.ippodromoferrara.it/
-          https://www.ippodromodelcandiano.it/
-          https://www.ippodromoravenna.it/
+          http://www.ippodromovalentinia.it/
+          https://trottoweb.it/
+          # --- a halott nordestippodromi.com pótlása ---
+          https://www.nordestippodromi.it/
+          http://www.nordestippodromi.com/
+          https://nordestippodromi.com/
+          https://www.ippodromotreviso.it/
+          https://www.santartemio.it/
+          # --- további feltételezett saját honlapok ---
+          https://www.ippodromodeifiori.com/
+          https://www.ippodromovillanova.it/
+          https://www.ippodromodelsavio.com/
+          https://www.ippodromocesena.it/
+          https://www.ippodromodelmediterraneo.com/
+          https://www.ippodromosiracusa.it/
+          https://www.ippodromolafavorita.it/
+          https://www.lafavoritaippodromo.it/
+          https://www.ippodromosesana.com/
+          https://www.sesana.it/
+          https://www.ippodromocandiano.it/
+          https://www.ippodromofiaschi.it/
+          https://www.ippodromosanmarone.com/
+          https://www.ippodromodeisauri.com/
+          https://www.arcoveggio.com/
           EOF
 
           {
-            echo "## Olasz linkek — $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo "## Olasz linkek, 2. kör — $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo
-            echo "| URL | HTTP | végső cím | cím (title) |"
-            echo "|---|---|---|---|"
           } >> "$GITHUB_STEP_SUMMARY"
 
           while read -r u; do
             case "$u" in ''|\#*) continue;; esac
 
-            # Fejléc és törzs egy kéréssel; a -L követi az átirányítást.
             test=$(curl -sS -L --max-time 30 \
                      -A 'Mozilla/5.0 (compatible; racecourse360-linkcheck)' \
                      -w '\n@@%{http_code}@@%{url_effective}@@' \
@@ -92,14 +77,31 @@ jobs:
             veg=${maradek%%@@*}
             torzs=${test%$'\n'@@*}
 
-            # A <title> kiszedése — ez mondja meg, hogy a domain tényleg a
-            # pályáé-e, vagy csak egy parkolóoldal ül rajta.
             cim=$(printf '%s' "$torzs" | tr '\n' ' ' \
                   | grep -oiP '<title[^>]*>\K.*?(?=</title>)' | head -1 \
                   | sed 's/[[:space:]]\+/ /g; s/^ //; s/ $//' | cut -c1-90)
-            [ -z "$cim" ] && cim='—'
+            [ -z "$cim" ] && cim='(nincs title)'
 
-            printf '| `%s` | %s | %s | %s |\n' \
-              "$u" "$kod" "$veg" "$cim" >> "$GITHUB_STEP_SUMMARY"
-            printf '%-46s %s  %s\n' "$u" "$kod" "$cim"
+            # A látható szöveg eleje. Ez különbözteti meg a valódi
+            # pályaoldalt a parkolóoldaltól és a fogadóirodától.
+            szoveg=$(printf '%s' "$torzs" \
+                     | sed -e 's/<script[^>]*>.*<\/script>//gI' \
+                           -e 's/<style[^>]*>.*<\/style>//gI' \
+                     | sed -e 's/<[^>]*>/ /g' \
+                     | tr '\n' ' ' | sed 's/[[:space:]]\+/ /g; s/^ //' \
+                     | cut -c1-320)
+            [ -z "$szoveg" ] && szoveg='(üres törzs)'
+
+            meret=$(printf '%s' "$torzs" | wc -c)
+
+            {
+              echo "### \`$u\`"
+              echo "- **HTTP $kod**, $meret bájt, végső cím: \`$veg\`"
+              echo "- title: $cim"
+              echo "- szöveg: $szoveg"
+              echo
+            } >> "$GITHUB_STEP_SUMMARY"
+
+            printf '\n=== %s\n    HTTP %s | %s bajt | -> %s\n    TITLE: %s\n    TXT:   %s\n' \
+              "$u" "$kod" "$meret" "$veg" "$cim" "$szoveg"
           done < /tmp/urlek.txt
