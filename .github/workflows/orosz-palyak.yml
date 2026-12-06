@@ -28,23 +28,6 @@ jobs:
     steps:
       - name: Orosz hipodromok lekérése és párosítása
         run: |
-          cat > /tmp/q.overpassql <<'EOF'
-          [out:json][timeout:180];
-          area["ISO3166-1"="RU"][admin_level=2]->.ru;
-          (
-            nwr(area.ru)["sport"="horse_racing"];
-            nwr(area.ru)["leisure"="track"]["sport"~"horse"];
-            nwr(area.ru)["name"~"ипподром",i];
-          );
-          out center tags;
-          EOF
-
-          curl -sS --max-time 240 \
-               --data-urlencode "data@/tmp/q.overpassql" \
-               -A 'racecourse360/1.0 (track database; contact via github)' \
-               https://overpass-api.de/api/interpreter > /tmp/osm.json
-          echo "Overpass valasz: $(wc -c < /tmp/osm.json) bajt"
-
           # A Google Places névkeresés eredménye. Ezek a BIZONYÍTANDÓ
           # pontok; az OSM a független második vélemény.
           cat > /tmp/places.json <<'EOF'
@@ -69,6 +52,45 @@ jobs:
            {"nev":"Ramenszkoje (meglevo)","lat":55.554398,"lon":38.241991}
           ]
           EOF
+
+          # A lekérés CÉLZOTT, nem egész Oroszországra megy. Az előző
+          # változat az ország teljes lóversenypálya-állományát kérte
+          # (929 elem), és a második futáskor 502 Gateway Timeout lett
+          # belőle. Pontonként 2 km-es körben keresünk – ez töredék
+          # terhelés, és pontosan azt adja, ami kell.
+          node -e '
+          const pl = require("/tmp/places.json");
+          let q = "[out:json][timeout:120];\n(\n";
+          for (const p of pl) {
+            q += `  nwr(around:2000,${p.lat},${p.lon})["sport"="horse_racing"];\n`;
+            q += `  nwr(around:2000,${p.lat},${p.lon})["name"~"ипподром",i];\n`;
+          }
+          q += ");\nout center tags;\n";
+          require("fs").writeFileSync("/tmp/q.overpassql", q);
+          '
+          echo "--- lekerdezes ---"; head -4 /tmp/q.overpassql
+
+          # Két végpont, mindegyik két próbával: az Overpass nyilvános
+          # példányai rendszeresen túlterheltek, és egy 502 nem jelenti,
+          # hogy az adat nincs meg.
+          ok=0
+          for ep in https://overpass-api.de/api/interpreter \
+                    https://overpass.kumi.systems/api/interpreter; do
+            for proba in 1 2; do
+              curl -sS --max-time 240 \
+                   --data-urlencode "data@/tmp/q.overpassql" \
+                   -A 'racecourse360/1.0 (track database; contact via github)' \
+                   "$ep" > /tmp/osm.json 2>/dev/null || true
+              if head -c1 /tmp/osm.json | grep -q '{'; then
+                echo "OK: $ep ($proba. proba), $(wc -c < /tmp/osm.json) bajt"
+                ok=1; break
+              fi
+              echo "sikertelen: $ep ($proba. proba) -- $(head -c 60 /tmp/osm.json)"
+              sleep 20
+            done
+            [ "$ok" = 1 ] && break
+          done
+          [ "$ok" = 1 ] || { echo "::error::egyik Overpass-vegpont sem valaszolt"; exit 1; }
 
           node -e '
           const fs = require("fs");
