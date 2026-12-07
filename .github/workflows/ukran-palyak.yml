@@ -12,7 +12,19 @@ name: Ukrán pályák – OSM-koordináták
 # kell. Az OSM/Overpass a másik család.
 #
 # A DÖNTÉST NEM A GÉP HOZZA: a kiírt távolság csak annyit mond, hogy a
-# két forrás ugyanarról a helyről beszél-e.
+# két forrás ugyanarról a helyről beszél-e. A ~300 m-es küszöböt a
+# pályaméret indokolja: egy 1000 m-es kör átmérője ~300 m, tehát a két
+# forrás a pálya két különböző pontját is jelölheti.
+#
+# HÁROM SIKERTELEN FUTÁS TANULSÁGA (2026-12-07):
+#   1. Mindkét korábbi Overpass-végpont 502-t adott -> öt végpont kell.
+#   2. A szűrő csak sport=horse_racing-et nézett -> nulla találat, mert
+#      az ukrán objektumok jellemzően leisure=track / sport=equestrian.
+#   3. A kiszélesített szűrő viszont TIMEOUTOLT: "Query timed out in
+#      query at line 10 after 181 seconds". A `~"^name"` kulcsregex és a
+#      landuse=recreation_ground együtt túl drága hat ponton egyszerre.
+# EZÉRT: pontonként KÜLÖN, kicsi lekérdezés, csak olcsó címkeszűrőkkel.
+# Egy lassú pont így nem viszi magával a többit.
 
 on:
   workflow_dispatch:
@@ -31,104 +43,82 @@ jobs:
            {"nev":"Odessza",    "lat":46.4435232,"lon":30.736043},
            {"nev":"Harkiv",     "lat":50.0150888,"lon":36.2521362},
            {"nev":"Mirohoscsa", "lat":50.427222, "lon":25.8669439},
-           {"nev":"Lviv",       "lat":49.7754854,"lon":24.0247058},
+           {"nev":"Lviv",       "lat":49.777081, "lon":24.0150596},
            {"nev":"Poltava",    "lat":49.5883,   "lon":34.5514}
           ]
           EOF
 
-          # A lekérés CÉLZOTT, nem egész Oroszországra megy. Az előző
-          # változat az ország teljes lóversenypálya-állományát kérte
-          # (929 elem), és a második futáskor 502 Gateway Timeout lett
-          # belőle. Pontonként 2 km-es körben keresünk – ez töredék
-          # terhelés, és pontosan azt adja, ami kell.
-          # A SZŰRŐT KI KELLETT SZÉLESÍTENI (2026-12-07). Az első sikeres
-          # futás NULLA elemet adott, pedig a lekérdezés lement: az orosz
-          # mintából örökölt szűrő csak a sport=horse_racing címkét és a
-          # sima "name" kulcsot nézte. Az ukrán OSM-objektumok viszont
-          # jellemzően leisure=track / sport=equestrian címkét kapnak, a
-          # nevük pedig name:uk vagy name:ru kulcson ülhet. Most:
-          #   - minden sport=*horse*/equestrian,
-          #   - leisure=track és landuse=recreation_ground,
-          #   - és a ~"^name" forma, ami MINDEN name* kulcsot vizsgál.
-          # A sugár 2 km-ről 3 km-re nőtt, mert a Places-pont a pálya
-          # szélét is jelölheti.
+          VEGPONTOK="https://overpass-api.de/api/interpreter
+          https://overpass.kumi.systems/api/interpreter
+          https://overpass.private.coffee/api/interpreter
+          https://overpass.osm.ch/api/interpreter"
+
+          echo "[]" > /tmp/osm_all.json
+
+          # PONTONKÉNT KÜLÖN LEKÉRDEZÉS. Csak olcsó, indexelt
+          # címkeszűrők: leisure=track és sport~equestrian|horse. A
+          # névregexet elhagytam – az volt a timeout fő oka, és a
+          # strukturális címke úgyis megfogja a pályát.
           node -e '
           const pl = require("/tmp/places.json");
-          const NEV = "іподром|ипподром|hippodrome|ippodrom|іпподром";
-          let q = "[out:json][timeout:180];\n(\n";
-          for (const p of pl) {
-            const k = `around:3000,${p.lat},${p.lon}`;
-            q += `  nwr(${k})["sport"~"horse|equestrian",i];\n`;
-            q += `  nwr(${k})["leisure"="track"];\n`;
-            q += `  nwr(${k})["landuse"="recreation_ground"];\n`;
-            q += `  nwr(${k})[~"^name"~"${NEV}",i];\n`;
-          }
-          q += ");\nout center tags;\n";
-          require("fs").writeFileSync("/tmp/q.overpassql", q);
+          require("fs").writeFileSync("/tmp/nevek.txt", pl.map(p=>p.nev).join("\n"));
           '
-          echo "--- lekerdezes ---"; head -6 /tmp/q.overpassql
-
-          # Két végpont, mindegyik két próbával: az Overpass nyilvános
-          # példányai rendszeresen túlterheltek, és egy 502 nem jelenti,
-          # hogy az adat nincs meg.
-          ok=0
-          # ÖT VÉGPONT (2026-12-07): az első futáskor MINDKÉT korábbi
-          # példány 502 Gateway Timeouttal felelt. Egy 502 nem azt
-          # jelenti, hogy az adat nincs meg – csak azt, hogy az a
-          # kiszolgáló épp túlterhelt.
-          for ep in https://overpass-api.de/api/interpreter \
-                    https://overpass.kumi.systems/api/interpreter \
-                    https://overpass.private.coffee/api/interpreter \
-                    https://overpass.osm.ch/api/interpreter \
-                    https://maps.mail.ru/osm/tools/overpass/api/interpreter; do
-            for proba in 1 2; do
-              curl -sS --max-time 240 \
+          i=0
+          while read -r nev; do
+            lat=$(node -e "console.log(require('/tmp/places.json')[$i].lat)")
+            lon=$(node -e "console.log(require('/tmp/places.json')[$i].lon)")
+            cat > /tmp/q.overpassql <<QEOF
+          [out:json][timeout:60];
+          (
+            nwr(around:2500,$lat,$lon)["leisure"="track"];
+            nwr(around:2500,$lat,$lon)["sport"~"equestrian|horse",i];
+          );
+          out center tags;
+          QEOF
+            echo "=== $nev ($lat, $lon) ==="
+            ok=0
+            for ep in $VEGPONTOK; do
+              curl -sS --max-time 120 \
                    --data-urlencode "data@/tmp/q.overpassql" \
                    -A 'racecourse360/1.0 (track database; contact via github)' \
                    "$ep" > /tmp/osm.json 2>/dev/null || true
-              if head -c1 /tmp/osm.json | grep -q '{'; then
-                echo "OK: $ep ($proba. proba), $(wc -c < /tmp/osm.json) bajt"
+              if node -e '
+                const d=JSON.parse(require("fs").readFileSync("/tmp/osm.json","utf8"));
+                if (d.remark) { console.error("REMARK: "+d.remark); process.exit(1); }
+                process.exit(d.elements ? 0 : 1);
+              ' 2>/tmp/hiba.txt; then
+                db=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/osm.json","utf8")).elements.length)')
+                echo "  OK ($ep): $db elem"
+                node -e '
+                const fs=require("fs");
+                const d=JSON.parse(fs.readFileSync("/tmp/osm.json","utf8"));
+                const all=JSON.parse(fs.readFileSync("/tmp/osm_all.json","utf8"));
+                for (const e of d.elements||[]) {
+                  const lat=e.lat ?? (e.center&&e.center.lat);
+                  const lon=e.lon ?? (e.center&&e.center.lon);
+                  if (lat==null) continue;
+                  const t=e.tags||{};
+                  all.push({lat,lon,tipus:e.type,id:e.id,
+                    nev:t.name||t["name:uk"]||t["name:ru"]||t["name:en"]||"",
+                    sport:t.sport||"", leisure:t.leisure||""});
+                }
+                fs.writeFileSync("/tmp/osm_all.json", JSON.stringify(all));
+                '
                 ok=1; break
               fi
-              echo "sikertelen: $ep ($proba. proba) -- $(head -c 60 /tmp/osm.json)"
-              sleep 20
+              echo "  sikertelen ($ep): $(head -c 120 /tmp/hiba.txt)"
+              sleep 10
             done
-            [ "$ok" = 1 ] && break
-          done
-          [ "$ok" = 1 ] || { echo "::error::egyik Overpass-vegpont sem valaszolt"; exit 1; }
+            [ "$ok" = 1 ] || echo "  ::warning::egyik vegpont sem adott hasznalhato valaszt: $nev"
+            i=$((i+1))
+          done < /tmp/nevek.txt
 
-          # A NYERS VÁLASZ KIÍRÁSA (2026-12-07). Két futás adott 373 bájtos,
-          # NULLA elemű választ olyan lekérdezésre, amelynek a kijevi
-          # ipodrom körül biztosan találnia kellett volna valamit. Üres
-          # eredmény és hibaüzenet ugyanúgy néz ki a feldolgozó felől,
-          # ezért a nyers választ látni kell – a hibakeresés nem mehet
-          # találgatással.
-          echo "--- nyers valasz (elso 600 bajt) ---"
-          head -c 600 /tmp/osm.json; echo
-          echo "--- remark/error mezo, ha van ---"
-          node -e '
-          const d = JSON.parse(require("fs").readFileSync("/tmp/osm.json","utf8"));
-          console.log("kulcsok: " + Object.keys(d).join(", "));
-          if (d.remark) console.log("REMARK: " + d.remark);
-          console.log("elements: " + (d.elements ? d.elements.length : "nincs ilyen mezo"));
-          ' || true
-
+          echo
           node -e '
           const fs = require("fs");
-          const d = JSON.parse(fs.readFileSync("/tmp/osm.json","utf8"));
-          const pl = JSON.parse(fs.readFileSync("/tmp/places.json","utf8"));
-
-          const osm = [];
-          for (const e of d.elements || []) {
-            const t = e.tags || {};
-            const lat = e.lat ?? (e.center && e.center.lat);
-            const lon = e.lon ?? (e.center && e.center.lon);
-            if (lat == null) continue;
-            osm.push({ lat, lon, tipus: e.type, id: e.id,
-                       nev: t.name || t["name:ru"] || "", sport: t.sport || "",
-                       leisure: t.leisure || "" });
-          }
-          console.log("OSM elem koordinataval: " + osm.length + "\n");
+          const osm = JSON.parse(fs.readFileSync("/tmp/osm_all.json","utf8"));
+          const pl  = JSON.parse(fs.readFileSync("/tmp/places.json","utf8"));
+          console.log("OSM-elem osszesen: " + osm.length + "\n");
 
           const R = 6371000, rad = (x) => x * Math.PI / 180;
           const tav = (a, b) => {
@@ -137,32 +127,24 @@ jobs:
                     + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dlo/2)**2;
             return 2 * R * Math.asin(Math.sqrt(h));
           };
-
-          const sorok = [];
-          for (const p of pl) {
-            let jo = null, d0 = Infinity;
-            for (const o of osm) { const t = tav(p, o); if (t < d0) { d0 = t; jo = o; } }
-            sorok.push({ p, jo, d: d0 });
-          }
-
           const fmt = (m) => m < 1000 ? Math.round(m) + " m" : (m/1000).toFixed(1) + " km";
-          console.log("palya                  tavolsag   OSM-objektum");
-          console.log("-".repeat(78));
-          for (const s of sorok) {
-            const jel = s.d <= 300 ? "EGYEZIK " : s.d <= 1000 ? "kozeli  " : "ELTER   ";
-            console.log(s.p.nev.padEnd(22) + jel + fmt(s.d).padStart(8) + "   "
-              + s.jo.tipus + "/" + s.jo.id
-              + "  " + s.jo.lat.toFixed(6) + ", " + s.jo.lon.toFixed(6)
-              + (s.jo.nev ? "  \"" + s.jo.nev + "\"" : "  (nevtelen)"));
-          }
 
           let ki = "## Places kontra OSM — " + new Date().toISOString().slice(0,16) + "\n\n";
           ki += "| pálya | egyezés | távolság | OSM | OSM-koordináta | OSM-név |\n|---|---|---|---|---|---|\n";
-          for (const s of sorok) {
-            ki += "| " + s.p.nev + " | " + (s.d <= 300 ? "**igen**" : s.d <= 1000 ? "közeli" : "nem")
-               + " | " + fmt(s.d) + " | " + s.jo.tipus + "/" + s.jo.id
-               + " | " + s.jo.lat.toFixed(6) + ", " + s.jo.lon.toFixed(6)
-               + " | " + (s.jo.nev || "(névtelen)") + " |\n";
+          for (const p of pl) {
+            let jo = null, d = Infinity;
+            for (const o of osm) { const t = tav(p, o); if (t < d) { d = t; jo = o; } }
+            if (!jo) { console.log(p.nev.padEnd(14) + "NINCS OSM-ELEM");
+                       ki += "| " + p.nev + " | nincs | – | – | – | – |\n"; continue; }
+            const jel = d <= 300 ? "EGYEZIK " : d <= 1000 ? "kozeli  " : "ELTER   ";
+            console.log(p.nev.padEnd(14) + jel + fmt(d).padStart(8) + "   "
+              + jo.tipus + "/" + jo.id + "  " + jo.lat.toFixed(6) + ", " + jo.lon.toFixed(6)
+              + "  [" + (jo.leisure||jo.sport) + "]"
+              + (jo.nev ? "  \"" + jo.nev + "\"" : "  (nevtelen)"));
+            ki += "| " + p.nev + " | " + (d <= 300 ? "**igen**" : d <= 1000 ? "közeli" : "nem")
+               + " | " + fmt(d) + " | " + jo.tipus + "/" + jo.id
+               + " | " + jo.lat.toFixed(6) + ", " + jo.lon.toFixed(6)
+               + " | " + (jo.nev || "(névtelen)") + " |\n";
           }
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, ki);
           '
