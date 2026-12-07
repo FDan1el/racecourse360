@@ -1547,6 +1547,60 @@ function palyaOldal({ nyelv, palya, iso, orszag, countryMeta, figyelmeztetesek, 
     if (talaj) mezok.push([sz(nyelv, 'surface'), talaj]);
 
     mezok.push([sz(nyelv, 'direction'), irany]);
+
+    /* SZERVEZET / ÜZEMELTETŐ – ÚJ SOR (2026-12-07).
+       UGYANAZ A HIBAFAJTA, MINT FENT A TALAJNÁL. A `org: "Szervezet"`
+       címke mind a tíz nyelvi szótárban megvan, de a statikus adatlap
+       SOHA nem írta ki: a táblázat a település, régió, alapítás,
+       hossz, célegyenes, talaj, irány, nagyversenyek és státusz
+       sorokból állt. Közben 705 rekordból 697-ben VAN szervezet vagy
+       üzemeltető – vagyis a projekt egyik legjobban kutatott mezője
+       gyakorlatilag láthatatlan volt a nyilvános oldalakon. A térképes
+       buborék kiírja (ott jött elő a tambovi „Szervezet: АО
+       «Росипподромы»” is), a statikus lap nem: a két nézet
+       megint mást mutatott ugyanarról a pályáról.
+
+       MELYIK ÉRTÉK KERÜL KI. Elsősorban az `operatorName`, mert az a
+       KONKRÉT pálya üzemeltetője; ha az nincs, az `org` (az általános
+       szervezet). Ez a sorrend fontos: ahol a kettő eltér – például az
+       orosz pályáknál, amelyek nem az AO Rosippodromy tagjai –, ott a
+       pálya saját üzemeltetője a pontosabb állítás.
+
+       CIRILL NEM KERÜLHET KI (a 2026-12-06-i tulajdonosi szabály).
+       Az `operatorName` és az `org` a latin betűs alak, a cirill
+       eredeti a `operatorNameNative` mezőben áll, ami NEM jelenik meg.
+       A sor bevezetése előtt mind a 705 rekordot átnéztem: a
+       megjelenítendő értékek közül EGYETLEN sem tartalmaz cirill
+       betűt. Új rekord felvitelénél ezt újra ellenőrizni kell.
+
+       A sor csak ott jelenik meg, ahol van adat – üres N/A-t nem
+       írunk ki, ahogy a talajnál és a nagyversenyeknél sem.
+
+       EGY MEZŐ, KÉT MUNKA – ITT BUKOTT KI. Az `operatorName` a térképes
+       buborékban LINKCÍMKEként is szolgál (`felvesz(operatorSite,
+       operatorName)`), ezért néhány rekordban nem üzemeltető áll benne,
+       hanem egy aggregátor hivatkozásának a felirata. A sor bevezetésekor
+       ez 25 pályán azonnal látszott: az olasz Valentinia adatlapján
+       „Szervezet: TrottoWeb – versenynaptár” jelent meg, ami nem
+       szervezet. Az alábbi három felirat ezért KI VAN ZÁRVA ebből a
+       sorból; a linkjük változatlanul megmarad a buborékban.
+
+       EZ TÜNETI KEZELÉS, ÉS ANNAK IS SZÁNOM. A tiszta megoldás az lenne,
+       hogy a linkfelirat külön mezőbe (pl. `operatorSiteLabel`) kerül, és
+       az `operatorName` KIZÁRÓLAG a tényleges üzemeltetőt jelenti. Az
+       viszont az app.js buborék-logikáját is érinti, ezért a tulajdonosi
+       döntésig nem nyúlok hozzá: addig inkább nem írunk ki semmit, mint
+       hamis szervezetnevet. Ha új aggregátorcímke kerül be, ezt a listát
+       bővíteni kell – vagy el kell végezni a rendes szétválasztást. */
+    const NEM_SZERVEZET = [
+        'TrottoWeb – versenynaptár',              // 12 olasz pálya
+        'Standardbred Canada – pályalinkek',      // 10 kanadai pálya
+        'USTA – pályainformációk'                 //  3 amerikai pálya
+    ];
+    const szervezetNyers = palya.operatorName || palya.org;
+    const szervezet = NEM_SZERVEZET.includes(szervezetNyers) ? null : szervezetNyers;
+    if (szervezet) mezok.push([sz(nyelv, 'org'), szervezet]);
+
     /* NAGYVERSENYEK – tulajdonnevek, fordítás nélkül; a sor csak
        ott jelenik meg, ahol van adat (nem írunk ki üres N/A-t). */
     if (Array.isArray(palya.nagyversenyek) && palya.nagyversenyek.length) {
