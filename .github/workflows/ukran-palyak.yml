@@ -1,0 +1,130 @@
+name: Ukrán pályák – OSM-koordináták
+
+# MIÉRT EZ FUT.
+# A tulajdonos jelezte, hogy Ukrajna nagyon hiányos: egyetlen rekord
+# volt az adatbázisban (a kijevi), miközben az Ukrajna Modern
+# Enciklopédiája (esu.com.ua) négy nagy működő ipodromot nevez meg
+# (Kijev, Lviv, Harkiv, Odessza), plusz a mirohoscsai állami pályát és
+# a történelmi poltavait.
+#
+# MIRE KELL. A Google Places névkeresésből adott koordinátát a
+# forrásszabály nem fogadja el önmagában – két FÜGGETLEN forráscsalád
+# kell. Az OSM/Overpass a másik család.
+#
+# A DÖNTÉST NEM A GÉP HOZZA: a kiírt távolság csak annyit mond, hogy a
+# két forrás ugyanarról a helyről beszél-e.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  overpass:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Orosz hipodromok lekérése és párosítása
+        run: |
+          # A Google Places névkeresés eredménye. Ezek a BIZONYÍTANDÓ
+          # pontok; az OSM a független második vélemény.
+          cat > /tmp/places.json <<'EOF'
+          [
+           {"nev":"Kijev",      "lat":50.3751749,"lon":30.4618334},
+           {"nev":"Odessza",    "lat":46.4435232,"lon":30.736043},
+           {"nev":"Harkiv",     "lat":50.0150888,"lon":36.2521362},
+           {"nev":"Mirohoscsa", "lat":50.427222, "lon":25.8669439},
+           {"nev":"Lviv",       "lat":49.7754854,"lon":24.0247058},
+           {"nev":"Poltava",    "lat":49.5883,   "lon":34.5514}
+          ]
+          EOF
+
+          # A lekérés CÉLZOTT, nem egész Oroszországra megy. Az előző
+          # változat az ország teljes lóversenypálya-állományát kérte
+          # (929 elem), és a második futáskor 502 Gateway Timeout lett
+          # belőle. Pontonként 2 km-es körben keresünk – ez töredék
+          # terhelés, és pontosan azt adja, ami kell.
+          node -e '
+          const pl = require("/tmp/places.json");
+          let q = "[out:json][timeout:120];\n(\n";
+          for (const p of pl) {
+            q += `  nwr(around:2000,${p.lat},${p.lon})["sport"="horse_racing"];\n`;
+            q += `  nwr(around:2000,${p.lat},${p.lon})["name"~"ипподром|іподром|ипподром|hippodrome|ippodrom",i];\n`;
+          }
+          q += ");\nout center tags;\n";
+          require("fs").writeFileSync("/tmp/q.overpassql", q);
+          '
+          echo "--- lekerdezes ---"; head -4 /tmp/q.overpassql
+
+          # Két végpont, mindegyik két próbával: az Overpass nyilvános
+          # példányai rendszeresen túlterheltek, és egy 502 nem jelenti,
+          # hogy az adat nincs meg.
+          ok=0
+          for ep in https://overpass-api.de/api/interpreter \
+                    https://overpass.kumi.systems/api/interpreter; do
+            for proba in 1 2; do
+              curl -sS --max-time 240 \
+                   --data-urlencode "data@/tmp/q.overpassql" \
+                   -A 'racecourse360/1.0 (track database; contact via github)' \
+                   "$ep" > /tmp/osm.json 2>/dev/null || true
+              if head -c1 /tmp/osm.json | grep -q '{'; then
+                echo "OK: $ep ($proba. proba), $(wc -c < /tmp/osm.json) bajt"
+                ok=1; break
+              fi
+              echo "sikertelen: $ep ($proba. proba) -- $(head -c 60 /tmp/osm.json)"
+              sleep 20
+            done
+            [ "$ok" = 1 ] && break
+          done
+          [ "$ok" = 1 ] || { echo "::error::egyik Overpass-vegpont sem valaszolt"; exit 1; }
+
+          node -e '
+          const fs = require("fs");
+          const d = JSON.parse(fs.readFileSync("/tmp/osm.json","utf8"));
+          const pl = JSON.parse(fs.readFileSync("/tmp/places.json","utf8"));
+
+          const osm = [];
+          for (const e of d.elements || []) {
+            const t = e.tags || {};
+            const lat = e.lat ?? (e.center && e.center.lat);
+            const lon = e.lon ?? (e.center && e.center.lon);
+            if (lat == null) continue;
+            osm.push({ lat, lon, tipus: e.type, id: e.id,
+                       nev: t.name || t["name:ru"] || "", sport: t.sport || "",
+                       leisure: t.leisure || "" });
+          }
+          console.log("OSM elem koordinataval: " + osm.length + "\n");
+
+          const R = 6371000, rad = (x) => x * Math.PI / 180;
+          const tav = (a, b) => {
+            const dla = rad(b.lat - a.lat), dlo = rad(b.lon - a.lon);
+            const h = Math.sin(dla/2)**2
+                    + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dlo/2)**2;
+            return 2 * R * Math.asin(Math.sqrt(h));
+          };
+
+          const sorok = [];
+          for (const p of pl) {
+            let jo = null, d0 = Infinity;
+            for (const o of osm) { const t = tav(p, o); if (t < d0) { d0 = t; jo = o; } }
+            sorok.push({ p, jo, d: d0 });
+          }
+
+          const fmt = (m) => m < 1000 ? Math.round(m) + " m" : (m/1000).toFixed(1) + " km";
+          console.log("palya                  tavolsag   OSM-objektum");
+          console.log("-".repeat(78));
+          for (const s of sorok) {
+            const jel = s.d <= 300 ? "EGYEZIK " : s.d <= 1000 ? "kozeli  " : "ELTER   ";
+            console.log(s.p.nev.padEnd(22) + jel + fmt(s.d).padStart(8) + "   "
+              + s.jo.tipus + "/" + s.jo.id
+              + "  " + s.jo.lat.toFixed(6) + ", " + s.jo.lon.toFixed(6)
+              + (s.jo.nev ? "  \"" + s.jo.nev + "\"" : "  (nevtelen)"));
+          }
+
+          let ki = "## Places kontra OSM — " + new Date().toISOString().slice(0,16) + "\n\n";
+          ki += "| pálya | egyezés | távolság | OSM | OSM-koordináta | OSM-név |\n|---|---|---|---|---|---|\n";
+          for (const s of sorok) {
+            ki += "| " + s.p.nev + " | " + (s.d <= 300 ? "**igen**" : s.d <= 1000 ? "közeli" : "nem")
+               + " | " + fmt(s.d) + " | " + s.jo.tipus + "/" + s.jo.id
+               + " | " + s.jo.lat.toFixed(6) + ", " + s.jo.lon.toFixed(6)
+               + " | " + (s.jo.nev || "(névtelen)") + " |\n";
+          }
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, ki);
+          '
