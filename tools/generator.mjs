@@ -339,6 +339,7 @@ const SZOTAR = {
         status: "Státusz",
         org: "Szervezet",
         site: "Pálya honlapja",
+        siteOperator: "Üzemeltető honlapja",
         na: "N/A",
         globe: "Megnézem a földgömbön",
         countries: "Országok",
@@ -389,6 +390,7 @@ const SZOTAR = {
         status: "Status",
         org: "Organisation",
         site: "Track website",
+        siteOperator: "Operator website",
         na: "N/A",
         globe: "View on the globe",
         countries: "Countries",
@@ -439,6 +441,7 @@ const SZOTAR = {
         status: "Status",
         org: "Verband",
         site: "Website der Bahn",
+        siteOperator: "Website des Betreibers",
         na: "N/A",
         globe: "Auf dem Globus ansehen",
         countries: "Länder",
@@ -489,6 +492,7 @@ const SZOTAR = {
         status: "Statut",
         org: "Organisation",
         site: "Site de l'hippodrome",
+        siteOperator: "Site de l'exploitant",
         na: "N/A",
         globe: "Voir sur le globe",
         countries: "Pays",
@@ -539,6 +543,7 @@ const SZOTAR = {
         status: "Status",
         org: "Organisation",
         site: "Banans webbplats",
+        siteOperator: "Arrangörens webbplats",
         na: "N/A",
         globe: "Visa på jordgloben",
         countries: "Länder",
@@ -589,6 +594,7 @@ const SZOTAR = {
         status: "Estado",
         org: "Organización",
         site: "Sitio web del hipódromo",
+        siteOperator: "Sitio web del operador",
         na: "N/A",
         globe: "Ver en el globo",
         countries: "Países",
@@ -639,6 +645,7 @@ const SZOTAR = {
         status: "Stato",
         org: "Organizzazione",
         site: "Sito dell'ippodromo",
+        siteOperator: "Sito del gestore",
         na: "N/A",
         globe: "Vedi sul globo",
         countries: "Paesi",
@@ -689,6 +696,7 @@ const SZOTAR = {
         status: "状況",
         org: "団体",
         site: "競馬場の公式サイト",
+        siteOperator: "運営団体の公式サイト",
         na: "N/A",
         globe: "地球儀で見る",
         countries: "国",
@@ -739,6 +747,7 @@ const SZOTAR = {
         status: "状态",
         org: "组织",
         site: "赛马场网站",
+        siteOperator: "运营方网站",
         na: "N/A",
         globe: "在地球仪上查看",
         countries: "国家",
@@ -789,6 +798,7 @@ const SZOTAR = {
         status: "الحالة",
         org: "الهيئة",
         site: "موقع المضمار",
+        siteOperator: "موقع الجهة المشغّلة",
         na: "N/A",
         globe: "عرض على الكرة الأرضية",
         countries: "الدول",
@@ -1622,8 +1632,41 @@ function palyaOldal({ nyelv, palya, iso, orszag, countryMeta, figyelmeztetesek, 
         `      <tr><th>${esc(cimke)}</th><td>${nyers ? ertek : esc(ertek ?? sz(nyelv, 'na'))}</td></tr>`
     ).join('\n');
 
+    /* LINK AZ ADATLAPON – AZ ÜZEMELTETŐ OLDALA IS (2026-12-07).
+       A tulajdonos jelezte, hogy Ukrajnánál nincsenek linkek. A
+       vizsgálat viszont kiderítette, hogy ez NEM ukrán probléma: a
+       statikus adatlap kizárólag az `ownSite`-ot írta ki, ami 705
+       rekordból 265-ben van meg, tehát a lapok 62%-án SEMMILYEN link
+       nem volt. Közben az `operatorSite` 547 rekordban szerepel, és a
+       térképes buborék ki is írja – a statikus lap nem. Megint a két
+       nézet tért el egymástól, ahogy a talajnál és a szervezetnél.
+
+       NEM ÚJ MEZŐ. Az `operatorSite` adat már megvan; csak egy új
+       szótárkulcs (`siteOperator`) kellett tíz nyelven. A változás
+       éppen EGYSÉGESÍT: a linket tartalmazó adatlapok aránya 38%-ról
+       90% fölé megy.
+
+       EGY LINK EGY LAPON. Elsődleges az `ownSite` (a pálya SAJÁT
+       oldala), és csak ha az nincs, akkor az üzemeltető oldala – saját
+       felirattal, hogy ne keverjük össze a kettőt.
+
+       AZ AGGREGÁTOROK ITT IS KIESNEK. Annál a 25 rekordnál, ahol az
+       `operatorName` nem üzemeltető, hanem aggregátor-linkfelirat
+       (TrottoWeb, Standardbred Canada, USTA), az `operatorSite` sem az
+       üzemeltető oldalára mutat, hanem az aggregátorra. Ezeket NEM
+       írjuk ki „Üzemeltető honlapja” feliratttal, mert az hamis állítás
+       lenne; a buborékban a saját feliratukkal változatlanul ott
+       maradnak. Inkább nincs link, mint félrevezető felirat. */
+    const uzemeltetoLink = (!palya.ownSite
+            && palya.operatorSite
+            && !NEM_SZERVEZET.includes(palya.operatorName))
+        ? palya.operatorSite
+        : null;
+
     const honlap = palya.ownSite
         ? `<p class="rc-link"><a href="${esc(palya.ownSite)}" rel="noopener nofollow" target="_blank">${esc(sz(nyelv, 'site'))}</a></p>`
+        : uzemeltetoLink
+        ? `<p class="rc-link"><a href="${esc(uzemeltetoLink)}" rel="noopener nofollow" target="_blank">${esc(sz(nyelv, 'siteOperator'))}</a></p>`
         : '';
 
     /* PARTNERBLOKK – csak ha az azonosító be van állítva ÉS van
