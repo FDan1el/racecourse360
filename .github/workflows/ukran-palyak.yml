@@ -41,17 +41,32 @@ jobs:
           # (929 elem), és a második futáskor 502 Gateway Timeout lett
           # belőle. Pontonként 2 km-es körben keresünk – ez töredék
           # terhelés, és pontosan azt adja, ami kell.
+          # A SZŰRŐT KI KELLETT SZÉLESÍTENI (2026-12-07). Az első sikeres
+          # futás NULLA elemet adott, pedig a lekérdezés lement: az orosz
+          # mintából örökölt szűrő csak a sport=horse_racing címkét és a
+          # sima "name" kulcsot nézte. Az ukrán OSM-objektumok viszont
+          # jellemzően leisure=track / sport=equestrian címkét kapnak, a
+          # nevük pedig name:uk vagy name:ru kulcson ülhet. Most:
+          #   - minden sport=*horse*/equestrian,
+          #   - leisure=track és landuse=recreation_ground,
+          #   - és a ~"^name" forma, ami MINDEN name* kulcsot vizsgál.
+          # A sugár 2 km-ről 3 km-re nőtt, mert a Places-pont a pálya
+          # szélét is jelölheti.
           node -e '
           const pl = require("/tmp/places.json");
-          let q = "[out:json][timeout:120];\n(\n";
+          const NEV = "іподром|ипподром|hippodrome|ippodrom|іпподром";
+          let q = "[out:json][timeout:180];\n(\n";
           for (const p of pl) {
-            q += `  nwr(around:2000,${p.lat},${p.lon})["sport"="horse_racing"];\n`;
-            q += `  nwr(around:2000,${p.lat},${p.lon})["name"~"ипподром|іподром|ипподром|hippodrome|ippodrom",i];\n`;
+            const k = `around:3000,${p.lat},${p.lon}`;
+            q += `  nwr(${k})["sport"~"horse|equestrian",i];\n`;
+            q += `  nwr(${k})["leisure"="track"];\n`;
+            q += `  nwr(${k})["landuse"="recreation_ground"];\n`;
+            q += `  nwr(${k})[~"^name"~"${NEV}",i];\n`;
           }
           q += ");\nout center tags;\n";
           require("fs").writeFileSync("/tmp/q.overpassql", q);
           '
-          echo "--- lekerdezes ---"; head -4 /tmp/q.overpassql
+          echo "--- lekerdezes ---"; head -6 /tmp/q.overpassql
 
           # Két végpont, mindegyik két próbával: az Overpass nyilvános
           # példányai rendszeresen túlterheltek, és egy 502 nem jelenti,
