@@ -873,10 +873,16 @@ const countryMeta = {
     /* PORTUGÁLIA, felvéve 2026-11-27. Vegyes ügető-galopp rendszer:
        a Liga Portuguesa de Trote e Galope (LPTG) EGYETLEN szervezetként
        futtatja mindkét szakágat, ezért itt nincs külön ügetőszövetség. */
-    PRT: { name: "Portugal", hasGallop: true, hasTrot: true, flag: "🇵🇹", orgSite: "https://www.ligacavaloscorrida.pt/", orgSiteLabel: "Liga Portuguesa de Trote e Galope" },
+    PRT: { name: "Portugal", hasGallop: true, hasTrot: true, flag: "🇵🇹", orgSite: "https://www.ligacavaloscorrida.pt/", orgSiteLabel: "Liga Portuguesa de Trote e Galope",
+        raceOrgSite: "https://medunion.it/en/",
+        raceOrgLabel: "Mediterranean Horse Racing Union (MHRU)"
+    },
     SWE: { name: "Sweden", hasGallop: false, hasTrot: true, flag: "🇸🇪", orgSite: "https://www.travsport.se/", orgSiteLabel: "Svensk Travsport" },
     FRA: { name: "France", hasGallop: true,  hasTrot: true, flag: "🇫🇷", orgSite: "https://www.fnch.fr/", orgSiteLabel: null, orgSiteName: "Fédération Nationale des Courses Hippiques (FNCH)", raceOrgSite: "https://www.letrot.com/", raceOrgLabel: null, raceOrgName: "Société d'Encouragement à l'élevage du Trotteur Français (SETF)" },
-    ITA: { name: "Italy",  hasGallop: true,  hasTrot: true, flag: "🇮🇹", orgSite: "https://trottoweb.it/", orgSiteLabel: "TrottoWeb – versenynaptár", orgSiteAlt: "https://www.politicheagricole.it/", orgSiteAltLabel: "Masaf" },
+    ITA: { name: "Italy",  hasGallop: true,  hasTrot: true, flag: "🇮🇹", orgSite: "https://trottoweb.it/", orgSiteLabel: "TrottoWeb – versenynaptár", orgSiteAlt: "https://www.politicheagricole.it/", orgSiteAltLabel: "Masaf",
+        raceOrgSite: "https://www.grandeippicaitaliana.it/",
+        raceOrgLabel: "Grande Ippica Italiana"
+    },
     FIN: { name: "Finland", hasGallop: false, hasTrot: true, flag: "🇫🇮", orgSite: "https://www.hippos.fi/", orgSiteLabel: "Suomen Hippos ry" },
     NOR: { name: "Norway",  hasGallop: true,  hasTrot: true, flag: "🇳🇴", orgSite: "https://www.travsport.no/", orgSiteLabel: "Det Norske Travselskap (DNT)" },
     POL: { name: "Poland", hasGallop: true, hasTrot: true, flag: "🇵🇱", orgSite: "https://pkwk.org/", orgSiteLabel: "Polski Klub Wyścigów Konnych" },
@@ -904,7 +910,10 @@ const countryMeta = {
        operatorSite mezője viszi, Antelánál azért, mert a baleári szövetség
        „Programas” menüje közli a versenyprogramját. Az országos sorból
        kikerült, hogy egy jövőbeli szárazföldi pálya ne kapja meg. */
-    ESP: { name: "Spain", hasGallop: true, hasTrot: true, flag: "🇪🇸" },
+    ESP: { name: "Spain", hasGallop: true, hasTrot: true, flag: "🇪🇸",
+        raceOrgSite: "https://medunion.it/en/",
+        raceOrgLabel: "Mediterranean Horse Racing Union (MHRU)"
+    },
     BEL: { name: "Belgium", hasGallop: true, hasTrot: true, flag: "🇧🇪", orgSite: "https://www.trotting.be", orgSiteLabel: "Fédération Belge des Courses Hippiques" },
     /* A WALES & BORDER COUNTIES NEM ORSZÁGOS SZERVEZET (2026-12-07).
        Korábban itt `orgSiteAlt`-ként szerepelt, ezért a walesi kör linkje
@@ -926,10 +935,22 @@ const countryMeta = {
        RACING ASSOCIATION működteti, egy másik sziget másik szervezete.
        A gozói szövetségnek nincs saját honlapja, ezért ott most NINCS
        szervezeti link – ami helyesebb, mint egy rossz link. */
-    MLT: { name: "Malta", hasGallop: false, hasTrot: true, flag: "🇲🇹" },
-    ROU: { name: "Romania", hasGallop: true, hasTrot: true, flag: "🇷🇴", orgSite: "https://www.trapas.ro/", orgSiteLabel: "Asociația Calului de Trap" },
-    SRB: { name: "Serbia", hasGallop: true, hasTrot: true, flag: "🇷🇸", orgSite: "https://www.serbia-trot.org.rs", orgSiteLabel: "Srpski Kasački Savez" },
-    SVN: { name: "Slovenia", hasGallop: false, hasTrot: true, flag: "🇸🇮", orgSite: "https://kasaska-zveza.si/", orgSiteLabel: "Kasaška zveza Slovenije" },
+    MLT: { name: "Malta", hasGallop: false, hasTrot: true, flag: "🇲🇹",
+        raceOrgSite: "https://medunion.it/en/",
+        raceOrgLabel: "Mediterranean Horse Racing Union (MHRU)"
+    },
+    ROU: { name: "Romania", hasGallop: true, hasTrot: true, flag: "🇷🇴", orgSite: "https://www.trapas.ro/", orgSiteLabel: "Asociația Calului de Trap",
+        raceOrgSite: "https://medunion.it/en/",
+        raceOrgLabel: "Mediterranean Horse Racing Union (MHRU)"
+    },
+    SRB: { name: "Serbia", hasGallop: true, hasTrot: true, flag: "🇷🇸", orgSite: "https://www.serbia-trot.org.rs", orgSiteLabel: "Srpski Kasački Savez",
+        raceOrgSite: "https://medunion.it/en/",
+        raceOrgLabel: "Mediterranean Horse Racing Union (MHRU)"
+    },
+    SVN: { name: "Slovenia", hasGallop: false, hasTrot: true, flag: "🇸🇮", orgSite: "https://kasaska-zveza.si/", orgSiteLabel: "Kasaška zveza Slovenije",
+        raceOrgSite: "https://medunion.it/en/",
+        raceOrgLabel: "Mediterranean Horse Racing Union (MHRU)"
+    },
     CHE: { name: "Switzerland", hasGallop: true, hasTrot: true, flag: "🇨🇭", orgSite: "https://suisse-trot.ch/", orgSiteLabel: "Suisse Trot" },
     /* A KP «КИЇВСЬКИЙ ІПОДРОМ» EGY PÁLYA ÜZEMELTETŐJE, NEM ORSZÁGOS
        SZERVEZET (2026-12-07). Országos sorban állt – ugyanaz a hibatípus,
