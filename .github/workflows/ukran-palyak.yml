@@ -61,8 +61,15 @@ jobs:
           # strukturális címke úgyis megfogja a pályát.
           node -e '
           const pl = require("/tmp/places.json");
-          require("fs").writeFileSync("/tmp/nevek.txt", pl.map(p=>p.nev).join("\n"));
+          // ZÁRÓ SORVÉG KELL (2026-12-07). Az első futásban a join("\n")
+          // után nem volt sorvég, és a `while read` az ilyen utolsó sort
+          // ELDOBJA: POLTAVA egyszerűen nem futott le, a naplóban csak öt
+          // "===" blokk jelent meg hat helyett. Némán kimaradt egy pálya –
+          // pontosan az a fajta hiba, amit csak a darabszám összevetése
+          // buktat le, ezért a lenti echo kiírja a pontok számát.
+          require("fs").writeFileSync("/tmp/nevek.txt", pl.map(p=>p.nev).join("\n") + "\n");
           '
+          echo "pontok szama: $(wc -l < /tmp/nevek.txt)"
           i=0
           while read -r nev; do
             lat=$(node -e "console.log(require('/tmp/places.json')[$i].lat)")
