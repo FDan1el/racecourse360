@@ -21,7 +21,7 @@ jobs:
   overpass:
     runs-on: ubuntu-latest
     steps:
-      - name: Orosz hipodromok lekérése és párosítása
+      - name: Ukrán hipodromok lekérése és párosítása
         run: |
           # A Google Places névkeresés eredménye. Ezek a BIZONYÍTANDÓ
           # pontok; az OSM a független második vélemény.
@@ -57,8 +57,15 @@ jobs:
           # példányai rendszeresen túlterheltek, és egy 502 nem jelenti,
           # hogy az adat nincs meg.
           ok=0
+          # ÖT VÉGPONT (2026-12-07): az első futáskor MINDKÉT korábbi
+          # példány 502 Gateway Timeouttal felelt. Egy 502 nem azt
+          # jelenti, hogy az adat nincs meg – csak azt, hogy az a
+          # kiszolgáló épp túlterhelt.
           for ep in https://overpass-api.de/api/interpreter \
-                    https://overpass.kumi.systems/api/interpreter; do
+                    https://overpass.kumi.systems/api/interpreter \
+                    https://overpass.private.coffee/api/interpreter \
+                    https://overpass.osm.ch/api/interpreter \
+                    https://maps.mail.ru/osm/tools/overpass/api/interpreter; do
             for proba in 1 2; do
               curl -sS --max-time 240 \
                    --data-urlencode "data@/tmp/q.overpassql" \
