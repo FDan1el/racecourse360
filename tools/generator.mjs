@@ -125,12 +125,29 @@ function blokkotKivag(forras, deklaracio) {
     // A nyitó { keresése, majd zárójel-számlálás a végéig.
     let i = forras.indexOf('{', kezd);
     if (i === -1) throw new Error(`Hiányzó { ennél: ${deklaracio}`);
+    /* A KOMMENTEKET ÁT KELL UGRANI (2026-12-07).
+       Korábban ez a számláló csak az idézőjeleket követte, a kommenteket
+       nem. Egy magyarázó megjegyzésbe írt APOSZTRÓF – „Ta' Xħajma” –
+       ezért sztringnyitásnak számított, a számláló elvesztette a fonalat,
+       és a generátor „Lezáratlan blokk: const countryMeta” hibával állt
+       meg. Az app.js adatblokkjaiban bőven vannak magyarázó kommentek,
+       és bármelyikben lehet aposztróf, ezért a parser tanulja meg őket. */
     let melyseg = 0, idezojel = null, escape = false;
     for (let j = i; j < forras.length; j++) {
         const c = forras[j];
         if (escape) { escape = false; continue; }
         if (c === '\\') { escape = true; continue; }
         if (idezojel) { if (c === idezojel) idezojel = null; continue; }
+        if (c === '/' && forras[j + 1] === '/') {
+            const veg = forras.indexOf('\n', j);
+            if (veg === -1) break;
+            j = veg; continue;
+        }
+        if (c === '/' && forras[j + 1] === '*') {
+            const veg = forras.indexOf('*/', j + 2);
+            if (veg === -1) break;
+            j = veg + 1; continue;
+        }
         if (c === '"' || c === "'" || c === '`') { idezojel = c; continue; }
         if (c === '{' || c === '[') melyseg++;
         else if (c === '}' || c === ']') {
