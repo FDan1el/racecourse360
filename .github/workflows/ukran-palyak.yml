@@ -97,6 +97,22 @@ jobs:
           done
           [ "$ok" = 1 ] || { echo "::error::egyik Overpass-vegpont sem valaszolt"; exit 1; }
 
+          # A NYERS VÁLASZ KIÍRÁSA (2026-12-07). Két futás adott 373 bájtos,
+          # NULLA elemű választ olyan lekérdezésre, amelynek a kijevi
+          # ipodrom körül biztosan találnia kellett volna valamit. Üres
+          # eredmény és hibaüzenet ugyanúgy néz ki a feldolgozó felől,
+          # ezért a nyers választ látni kell – a hibakeresés nem mehet
+          # találgatással.
+          echo "--- nyers valasz (elso 600 bajt) ---"
+          head -c 600 /tmp/osm.json; echo
+          echo "--- remark/error mezo, ha van ---"
+          node -e '
+          const d = JSON.parse(require("fs").readFileSync("/tmp/osm.json","utf8"));
+          console.log("kulcsok: " + Object.keys(d).join(", "));
+          if (d.remark) console.log("REMARK: " + d.remark);
+          console.log("elements: " + (d.elements ? d.elements.length : "nincs ilyen mezo"));
+          ' || true
+
           node -e '
           const fs = require("fs");
           const d = JSON.parse(fs.readFileSync("/tmp/osm.json","utf8"));
