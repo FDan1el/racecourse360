@@ -353,6 +353,36 @@ a:focus-visible {
   background: rgba(var(--accent-rgb), 0.6);
 }
 
+/* Táblázatok a cikkekben (győzteslisták, összevetések).
+   A burkoló vízszintesen görgethető, így keskeny kijelzőn
+   sem szélesíti meg az oldalt. */
+.rc-tabla-burok {
+  overflow-x: auto;
+  margin: 0 0 1.3em;
+  -webkit-overflow-scrolling: touch;
+}
+.rc-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.rc-tabla th,
+.rc-tabla td {
+  padding: 0.38em 0.7em;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.14);
+}
+.rc-tabla th {
+  color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
+  border-bottom-color: rgba(var(--accent-rgb), 0.4);
+}
+.rc-tabla tbody tr:hover td { background: rgba(var(--accent-rgb), 0.05); }
+
 .rc-cikk blockquote {
   margin: 1.3em 0;
   padding: 0.2em 0 0.2em 1.1em;

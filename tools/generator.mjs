@@ -1136,6 +1136,23 @@ function markdownHtml(szoveg, ctx) {
     const ki = [];
     let listaNyitva = false;
     let bekezdes = [];
+    let tablaSorok = [];
+
+    /* TÁBLÁZAT: egymást követő, „|”-vel kezdődő sorok.
+       Az első sor a fejléc, a második a „| --- |” elválasztó.
+       A görgethető burkoló miatt mobilon sem tör szét az oldal. */
+    const tablatZar = () => {
+        if (!tablaSorok.length) return;
+        const cellak = (sor) => sor.replace(/^\|/, '').replace(/\|$/, '')
+            .split('|').map(c => sorbelso(c.trim()));
+        const [fej, ...tobbi] = tablaSorok;
+        const torzs = tobbi.filter(s => !/^\|?\s*:?-{3,}/.test(s));
+        ki.push('<div class="rc-tabla-burok"><table class="rc-tabla">'
+            + `<thead><tr>${cellak(fej).map(c => `<th>${c}</th>`).join('')}</tr></thead>`
+            + `<tbody>${torzs.map(s => `<tr>${cellak(s).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`
+            + '</table></div>');
+        tablaSorok = [];
+    };
 
     const bekezdestZar = () => {
         if (bekezdes.length) {
@@ -1149,6 +1166,13 @@ function markdownHtml(szoveg, ctx) {
 
     for (const sor of sorok) {
         const s = sor.trim();
+
+        if (s.startsWith('|')) {
+            bekezdestZar(); listatZar();
+            tablaSorok.push(s);
+            continue;
+        }
+        tablatZar();
 
         if (!s) { bekezdestZar(); listatZar(); continue; }
 
@@ -1191,7 +1215,7 @@ function markdownHtml(szoveg, ctx) {
 
         bekezdes.push(sorbelso(s));
     }
-    bekezdestZar(); listatZar();
+    tablatZar(); bekezdestZar(); listatZar();
     return ki.join('\n');
 }
 
