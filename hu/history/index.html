@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Történelem</title>
+  <meta name="description" content="Történelem – 1 feldolgozott téma a Racecourse360 nemzetközi ügetőgyűjteményében.">
+  <link rel="canonical" href="https://racecourse360.com/hu/history/">
+  <link rel="alternate" hreflang="hu" href="https://racecourse360.com/hu/history/">
+  <link rel="alternate" hreflang="en" href="https://racecourse360.com/en/history/">
+  <link rel="alternate" hreflang="de" href="https://racecourse360.com/de/history/">
+  <link rel="alternate" hreflang="fr" href="https://racecourse360.com/fr/history/">
+  <link rel="alternate" hreflang="sv" href="https://racecourse360.com/sv/history/">
+  <link rel="alternate" hreflang="es" href="https://racecourse360.com/es/history/">
+  <link rel="alternate" hreflang="it" href="https://racecourse360.com/it/history/">
+  <link rel="alternate" hreflang="x-default" href="https://racecourse360.com/en/history/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Történelem">
+  <meta property="og:description" content="Történelem – 1 feldolgozott téma a Racecourse360 nemzetközi ügetőgyűjteményében.">
+  <meta property="og:url" content="https://racecourse360.com/hu/history/">
+  <meta property="og:site_name" content="Racecourse360">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1E110B">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon/favicon-192x192.png">
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/favicon/site.webmanifest">
+  <meta name="msapplication-TileImage" content="/favicon/mstile-150x150.png">
+  <meta name="msapplication-TileColor" content="#1E110B">
+  <link rel="stylesheet" href="/css/statikus.css">
+  <!-- CookieYes CMP. Ugyanaz a kliensazonosító, mint a kezdőlapon.
+       A hozzájárulást ott kell beszerezni, ahol a hirdetés megjelenik:
+       a keresőforgalom ezekre az oldalakra érkezik, és a hirdetési
+       helyek is itt vannak. A defer attribútum azért van rajta, hogy a
+       renderelést ne blokkolja — ezek az oldalak 2 KB-osak, és ez a
+       sebesség az egyik erősségük. -->
+  <script id="cookieyes" type="text/javascript" defer src="https://cdn-cookieyes.com/client_data/3de8775ee16f2ba8c335048e4eb116f3/script.js"></script>
+</head>
+<body>
+<header class="rc-fejlec">
+  <div class="rc-fejlec-belso">
+    <a class="rc-logo" href="/?lang=hu">
+      <img src="/logo.png" alt="Racecourse360" width="150" height="23" decoding="async">
+    </a>
+    <nav class="rc-fonav"><a href="/hu/tracks/">Pályák</a><a href="/hu/history/">Történelem</a><a href="/hu/races/">Versenyek</a><a href="/hu/breeding/">Fajtatörténet</a></nav>
+  </div>
+</header>
+<main class="rc-lista">
+  <h1>Történelem</h1>
+  <ul class="rc-orszaglista">
+      <li><a href="/hu/history/australia/">Az ausztrál ügetősport története</a></li>
+  </ul>
+</main>
+<script>
+(function(){
+  var elemek=document.querySelectorAll('.rc-helyi-ido[data-tz]');
+  if(!elemek.length) return;
+  var nyelv=document.documentElement.lang||'hu';
+  function frissit(){
+    var most=new Date();
+    for(var i=0;i<elemek.length;i++){
+      try{
+        elemek[i].textContent=new Intl.DateTimeFormat(nyelv,
+          {timeZone:elemek[i].dataset.tz,hour:'2-digit',minute:'2-digit'}).format(most);
+      }catch(e){ elemek[i].parentNode.style.display='none'; }
+    }
+    /* A következő perc fordulójáig várunk, nem fix 60 másodpercet. */
+    setTimeout(frissit,(60-most.getSeconds())*1000+50);
+  }
+  frissit();
+})();
+</script>
+<footer class="rc-lablec">
+  <p>&copy; 2026 Racecourse360 &mdash; Candidus Solution Kft.</p>
+  <p class="rc-jogi"><a href="/?lang=hu&amp;legal=privacy">Adatvédelem</a> &middot; <a href="/?lang=hu&amp;legal=impresszum">Impresszum</a> &middot; <a href="/?lang=hu&amp;legal=cookies">Cookie-beállítások</a></p>
+  <p class="rc-forrasjelzes"><a href="https://www.met.no/" rel="noopener" target="_blank">Időjárás: MET Norway</a> &middot; CC BY 4.0</p>
+</footer>
+</body>
+</html>
